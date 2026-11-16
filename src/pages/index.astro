@@ -1,748 +1,756 @@
-﻿---
-import Layout from '../layouts/Layout.astro';
-import ProvisioningApp from '../components/ProvisioningApp';
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "isPartOf": { "@id": "https://filelocker.online/#website" },
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Is FileLocker free to use?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. FileLocker provides browser-based tools for password protecting and opening supported FileLocker files."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Are my files uploaded to a server?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. FileLocker processes your files locally in your browser. Your selected files are not uploaded to a FileLocker server for processing."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I password protect a folder?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. You can select a folder and protect its contents with a single password while preserving its folder structure."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What types of files can I protect?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "You can use FileLocker with many common file types, including documents, photos, videos, archives, and other files."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I protect large files?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "FileLocker is designed to work with large files by processing data in smaller parts instead of loading the entire file into memory at once."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need to install software?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. FileLocker runs in your web browser, so there is no separate application to install."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens if I forget my password?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "FileLocker does not store your password. If you forget it, the protected file cannot be opened through FileLocker."
-      }
-    }
-  ]
-};
-const webAppSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "FileLocker",
-  "url": "https://filelocker.online/",
-  "applicationCategory": "SecurityApplication",
-  "operatingSystem": "Browsers with File System Access API support",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "description": "Free online tool to password protect and encrypt files and folders directly in your browser, without server uploads, software installation, or an account.",
-  "isPartOf": { "@id": "https://filelocker.online/#website" }
-};
----
-
-<Layout
-  title="File Locker: Free File Encryption & Password Protection"
-  description="Free file encryption tool and file locker. Password protect files and folders directly in your browser with private AES-256 encryption. Zero uploads."
->
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(webAppSchema)} />
-
-  <!-- HERO SECTION -->
-  <section class="w-full relative overflow-hidden bg-white pt-20 pb-32 lg:pt-32 lg:pb-40">
-      <!-- Background elements -->
-      <div class="absolute top-0 right-0 w-full md:w-1/2 h-full bg-gradient-to-bl from-blue-50/80 to-transparent rounded-bl-[150px] -z-10 pointer-events-none"></div>
-      <div class="absolute -top-20 right-10 w-[500px] h-[500px] bg-brand-blue/5 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute bottom-10 left-10 w-96 h-96 bg-purple-400/5 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8 items-center">
-          <!-- Left: Text -->
-          <div class="flex flex-col items-start text-left z-10">
-              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gray-50 border border-gray-200 text-xs font-semibold text-gray-600 mb-6 shadow-sm">
-                  <span class="bg-blue-100 text-brand-blue px-2 py-0.5 rounded-md font-bold text-[10px] uppercase tracking-wide">Free</span>
-                  <span>• No account • No installation</span>
-              </div>
-              
-              <h1 class="text-[2.75rem] md:text-6xl lg:text-[4rem] font-extrabold text-gray-900 leading-[1.05] mb-6 tracking-tight">
-                  Password Protect Files and <span class="text-brand-blue">Folders</span> Online.
-              </h1>
-              
-              <p class="text-lg md:text-xl text-gray-500 mb-10 max-w-lg leading-relaxed font-medium">
-                  Add password protection to files and folders directly from your browser. No installation, no account, and no file upload required.
-              </p>
-              
-              <div class="flex flex-col sm:flex-row items-center gap-4 mb-10">
-                  <a href="/lock-file/" class="w-full sm:w-auto bg-brand-blue hover:bg-brand-blue-dark text-white font-bold py-3.5 px-8 rounded-full shadow-lg shadow-blue-500/30 transition-transform hover:-translate-y-0.5 flex items-center justify-center gap-2 text-base">
-                      Protect a File <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                  </a>
-                  <a href="/unlock-file/" class="w-full sm:w-auto text-center bg-white hover:bg-gray-50 text-gray-700 font-bold py-3.5 px-8 rounded-full border border-gray-200 shadow-sm transition-transform hover:-translate-y-0.5 text-base">
-                      Unlock a File
-                  </a>
-              </div>
-              
-              <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold text-gray-500">
-                  <div class="flex items-center gap-2">
-                      <svg class="w-5 h-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                      No installation
-                  </div>
-                  <div class="flex items-center gap-2">
-                      <svg class="w-5 h-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                      No account
-                  </div>
-                  <div class="flex items-center gap-2">
-                      <svg class="w-5 h-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                      Files stay on your device
-                  </div>
-              </div>
-          </div>
-
-          <!-- Right: Widget & Floating elements -->
-          <div class="relative w-full h-[450px] lg:h-[550px] flex items-center justify-center z-10 lg:pl-10">
-              <!-- Decorative floating icons -->
-              <div class="hidden md:block absolute top-10 left-0 w-24 h-24 bg-blue-500 rounded-2xl shadow-xl shadow-blue-500/20 transform -rotate-12 animate-[bounce_5s_infinite]">
-                  <svg class="w-12 h-12 text-white m-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
-              </div>
-              <div class="hidden md:flex absolute bottom-12 -left-4 w-16 h-16 bg-yellow-50 rounded-2xl shadow-lg border border-yellow-100 transform rotate-12 items-center justify-center">
-                  <svg class="w-8 h-8 text-yellow-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-              </div>
-              <div class="hidden md:block absolute top-1/4 right-0 lg:-right-8 w-20 h-20 bg-purple-500 rounded-2xl shadow-xl shadow-purple-500/20 transform rotate-12 animate-[bounce_6s_infinite]">
-                  <svg class="w-10 h-10 text-white m-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-              </div>
-
-              <!-- Main App Card -->
-              <div class="w-full max-w-[480px] bg-white/90 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)] rounded-[2rem] border border-white/80 relative overflow-hidden flex flex-col z-20">
-                  <ProvisioningApp client:load initialMode="both" hideHeader={true} />
-                  <div class="text-center py-4 bg-gray-50/80 border-t border-gray-100 text-[12px] text-gray-500 font-medium flex items-center justify-center gap-1.5 mt-auto z-10 relative">
-                      <svg class="w-4 h-4 text-brand-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                      Your files are processed locally. Nothing is uploaded.
-                  </div>
-              </div>
-          </div>
-      </div>
-  </section>
-
-  <!-- HOW TO SEO SECTION -->
-  <section class="w-full bg-[#f8fafc] py-20 lg:py-24 border-t border-gray-100">
-      <div class="max-w-7xl mx-auto px-6 lg:px-8">
-          <div class="mb-14 max-w-2xl text-left">
-              <h3 class="text-brand-blue font-bold text-xs tracking-wider uppercase mb-3">How it works</h3>
-              <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4 tracking-tight">How FileLocker Works: Three Steps to Lock Any File or Folder</h2>
-              <p class="text-gray-500 text-lg leading-relaxed">Protect documents, photos, videos, or archives directly from your browser without installing software. Your files are processed entirely on your device and are never uploaded to our servers.</p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 relative items-stretch">
-              <!-- Connecting dashed line on desktop -->
-              <div class="hidden md:block absolute top-1/2 -translate-y-1/2 left-[12%] right-[12%] border-t-2 border-dashed border-blue-200/70 z-0 pointer-events-none"></div>
-
-              <!-- Step 1 -->
-              <div class="bg-white rounded-2xl md:rounded-3xl p-5 lg:p-6 border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-lg hover:border-blue-100 transition-all duration-300 relative z-10 flex flex-col items-start text-left group">
-                  <!-- Step Badge 01 -->
-                  <div class="w-7 h-7 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center text-[11px] font-bold border border-blue-100 mb-3 shadow-xs">
-                      01
-                  </div>
-
-                  <!-- Squircle Icon -->
-                  <div class="w-11 h-11 mb-3 bg-blue-50/90 rounded-xl flex items-center justify-center text-brand-blue group-hover:scale-105 transition-transform border border-blue-100/50">
-                      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                      </svg>
-                  </div>
-
-                  <!-- Content (Left Aligned) -->
-                  <h3 class="font-bold text-gray-900 text-lg mb-1 text-left">Select a File</h3>
-                  <p class="text-gray-500 text-xs sm:text-sm leading-relaxed text-left">Pick a file or folder you want to protect.</p>
-
-                  <!-- Arrow to next step (Desktop) -->
-                  <div class="hidden md:flex absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white border border-blue-100 shadow-sm items-center justify-center text-brand-blue">
-                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                      </svg>
-                  </div>
-              </div>
-
-              <!-- Step 2 -->
-              <div class="bg-white rounded-2xl md:rounded-3xl p-5 lg:p-6 border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-lg hover:border-purple-100 transition-all duration-300 relative z-10 flex flex-col items-start text-left group">
-                  <!-- Step Badge 02 -->
-                  <div class="w-7 h-7 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center text-[11px] font-bold border border-blue-100 mb-3 shadow-xs">
-                      02
-                  </div>
-
-                  <!-- Squircle Icon -->
-                  <div class="w-11 h-11 mb-3 bg-purple-50/90 rounded-xl flex items-center justify-center text-purple-600 group-hover:scale-105 transition-transform border border-purple-100/50">
-                      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                      </svg>
-                  </div>
-
-                  <!-- Content (Left Aligned) -->
-                  <h3 class="font-bold text-gray-900 text-lg mb-1 text-left">Set a Password</h3>
-                  <p class="text-gray-500 text-xs sm:text-sm leading-relaxed text-left">Type a secure password to lock your items.</p>
-
-                  <!-- Arrow to next step (Desktop) -->
-                  <div class="hidden md:flex absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white border border-blue-100 shadow-sm items-center justify-center text-brand-blue">
-                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                      </svg>
-                  </div>
-              </div>
-
-              <!-- Step 3 -->
-              <div class="bg-white rounded-2xl md:rounded-3xl p-5 lg:p-6 border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-lg hover:border-green-100 transition-all duration-300 relative z-10 flex flex-col items-start text-left group">
-                  <!-- Step Badge 03 -->
-                  <div class="w-7 h-7 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center text-[11px] font-bold border border-blue-100 mb-3 shadow-xs">
-                      03
-                  </div>
-
-                  <!-- Squircle Icon -->
-                  <div class="w-11 h-11 mb-3 bg-green-50/90 rounded-xl flex items-center justify-center text-green-500 group-hover:scale-105 transition-transform border border-green-100/50">
-                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M7 3h7l5 5v13a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zm6 1.5V9h4.5L13 4.5z"/><path d="M9 13h6l-3 4z"/><path d="M11 9h2v4h-2z"/>
-                      </svg>
-                  </div>
-
-                  <!-- Content (Left Aligned) -->
-                  <h3 class="font-bold text-gray-900 text-lg mb-1 text-left">Save It</h3>
-                  <p class="text-gray-500 text-xs sm:text-sm leading-relaxed text-left">Download your protected file and share it anywhere.</p>
-              </div>
-          </div>
-      </div>
-  </section>
-
-  <!-- WHY USE FILELOCKER -->
-  <section class="w-full bg-white py-24 overflow-hidden">
-      <div class="max-w-[1200px] mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          <!-- Left: Text & Features Grid -->
-          <div>
-              <h3 class="text-brand-blue font-bold text-[11px] tracking-wider uppercase mb-3">Why FileLocker</h3>
-              <h2 class="text-4xl md:text-[2.75rem] leading-[1.1] font-extrabold text-gray-900 mb-4 tracking-tight">A 100% Client-Side File Locker: Zero Cloud Uploads</h2>
-              <p class="text-gray-600 text-lg md:text-[17px] mb-12 max-w-md leading-relaxed">
-                  A fast and easy way to password protect your files without installing any software.
-              </p>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                  <!-- Feature 1 -->
-                  <div class="bg-white border border-gray-100/90 py-3 px-4 rounded-xl sm:rounded-2xl flex flex-col justify-center shadow-xs hover:shadow-md hover:border-gray-200 transition-all">
-                      <div class="flex items-center gap-3 mb-1">
-                          <div class="w-8 h-8 rounded-full bg-orange-50 flex items-center justify-center flex-shrink-0 text-orange-500">
-                              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                          </div>
-                          <h4 class="font-bold text-gray-900 text-[14px] sm:text-[15px]">No Installation</h4>
-                      </div>
-                      <p class="text-xs sm:text-[13px] text-gray-500 pl-11 leading-normal">Works directly in your browser.</p>
-                  </div>
-                  <!-- Feature 2 -->
-                  <div class="bg-white border border-gray-100/90 py-3 px-4 rounded-xl sm:rounded-2xl flex flex-col justify-center shadow-xs hover:shadow-md hover:border-gray-200 transition-all">
-                      <div class="flex items-center gap-3 mb-1">
-                          <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0 text-brand-blue">
-                              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-                          </div>
-                          <h4 class="font-bold text-gray-900 text-[14px] sm:text-[15px]">No Account</h4>
-                      </div>
-                      <p class="text-xs sm:text-[13px] text-gray-500 pl-11 leading-normal">No sign up or personal data.</p>
-                  </div>
-                  <!-- Feature 3 -->
-                  <div class="bg-white border border-gray-100/90 py-3 px-4 rounded-xl sm:rounded-2xl flex flex-col justify-center shadow-xs hover:shadow-md hover:border-gray-200 transition-all">
-                      <div class="flex items-center gap-3 mb-1">
-                          <div class="w-8 h-8 rounded-full bg-green-50 flex items-center justify-center flex-shrink-0 text-green-500">
-                              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
-                          </div>
-                          <h4 class="font-bold text-gray-900 text-[14px] sm:text-[15px]">Your Files Stay on Device</h4>
-                      </div>
-                      <p class="text-xs sm:text-[13px] text-gray-500 pl-11 leading-normal">Processed locally in your browser.</p>
-                  </div>
-                  <!-- Feature 4 -->
-                  <div class="bg-white border border-gray-100/90 py-3 px-4 rounded-xl sm:rounded-2xl flex flex-col justify-center shadow-xs hover:shadow-md hover:border-gray-200 transition-all">
-                      <div class="flex items-center gap-3 mb-1">
-                          <div class="w-8 h-8 rounded-full bg-purple-50 flex items-center justify-center flex-shrink-0 text-purple-500">
-                              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76 12 7.4l1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/></svg>
-                          </div>
-                          <h4 class="font-bold text-gray-900 text-[14px] sm:text-[15px]">Completely Free</h4>
-                      </div>
-                      <p class="text-xs sm:text-[13px] text-gray-500 pl-11 leading-normal">Use it as much as you want.</p>
-                  </div>
-              </div>
-          </div>
-
-          <!-- Right: Illustration -->
-          <div class="relative w-full h-[450px] flex items-center justify-center">
-              <!-- Background shapes -->
-              <!-- Orange blob -->
-              <div class="absolute -left-6 top-12 w-[260px] h-[280px] bg-gradient-to-br from-[#fff0e6] to-[#ffe0cc] rounded-[45%_55%_65%_35%/45%_50%_65%_55%] transform -rotate-12 pointer-events-none"></div>
-              
-              <!-- Purple blob -->
-              <div class="absolute -right-12 bottom-12 w-[240px] h-[260px] bg-gradient-to-br from-[#efe8ff] to-[#ddd0ff] rounded-[60%_40%_30%_70%/60%_30%_70%_40%] transform rotate-12 pointer-events-none"></div>
-              
-              <!-- Floating sphere -->
-              <div class="absolute top-2 right-8 w-11 h-11 bg-gradient-to-br from-[#f0ebff] to-[#dbccff] rounded-full shadow-[inset_0_-3px_8px_rgba(0,0,0,0.06),0_10px_20px_rgba(0,0,0,0.05)] pointer-events-none"></div>
-              
-              <!-- Window Mockup -->
-              <div class="relative w-full max-w-[460px] bg-[#f8fafc] rounded-[1.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)] border border-gray-200 overflow-hidden transform rotate-2 transition-transform hover:rotate-0">
-                  <!-- Browser Header -->
-                  <div class="h-14 border-b border-gray-200 bg-white px-5 flex items-center justify-between">
-                      <div class="flex items-center gap-1.5">
-                          <div class="w-3 h-3 rounded-full bg-[#ff5f56]"></div>
-                          <div class="w-3 h-3 rounded-full bg-[#ffbd2e]"></div>
-                          <div class="w-3 h-3 rounded-full bg-[#27c93f]"></div>
-                      </div>
-                      <div class="flex items-center">
-                          <img src="/filelocker-logo-main.svg" alt="FileLocker" class="h-5.5 w-auto" />
-                      </div>
-                      <div class="flex items-center gap-3 text-gray-400">
-                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                      </div>
-                  </div>
-                  <!-- Content -->
-                  <div class="p-16 flex flex-col items-center justify-center bg-white h-[280px]">
-                      <div class="relative mb-8 transform hover:scale-105 transition-transform duration-300">
-                          <svg class="w-36 h-36 text-blue-500 drop-shadow-2xl" fill="currentColor" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
-                          <div class="absolute -bottom-2 -right-4 w-12 h-12 bg-[#ffb020] rounded-[0.8rem] shadow-xl border-[3px] border-white flex items-center justify-center">
-                              <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C9.243 2 7 4.243 7 7v3H6c-1.103 0-2 .897-2 2v8c0 1.103.897 2 2 2h12c1.103 0 2-.897 2-2v-8c0-1.103-.897-2-2-2h-1V7c0-2.757-2.243-5-5-5zm-3 5c0-1.654 1.346-3 3-3s3 1.346 3 3v3H9V7z"/></svg>
-                          </div>
-                      </div>
-                      <div class="bg-white shadow-[0_4px_15px_rgba(0,0,0,0.08)] border border-gray-100 px-6 py-3 rounded-full font-bold text-sm text-gray-800">document.pdf.vault</div>
-                  </div>
-              </div>
-          </div>
-      </div>
-  </section>
-
-  <!-- SUPPORTS ALL FILE TYPES -->
-  <section class="w-full bg-[#f8fafc] py-24 border-t border-gray-100">
-      <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <!-- Left: Text -->
-          <div>
-              <h3 class="text-brand-blue font-bold text-xs tracking-wider uppercase mb-3">Supports all file types</h3>
-              <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6 tracking-tight">Password Protect Any File Format: PDFs, Word, Excel, ZIP & Folders</h2>
-              <p class="text-gray-500 text-lg leading-relaxed max-w-lg">
-                  FileLocker can protect almost any type of file or folder, including documents, images, videos, archives, and more. You don't need a separate tool for every file type. Choose the file or folder you want to protect and create a password.
-              </p>
-          </div>
-
-          <!-- Right: Grid of icons -->
-          <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-4">
-              <!-- PDF -->
-              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
-                  <div class="w-10 h-10 bg-red-50 text-red-500 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zm6 1.5V9h4.5L13 4.5z"/></svg></div>
-                  <span class="text-[11px] font-bold text-gray-600">PDF</span>
-              </div>
-              <!-- Word -->
-              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
-                  <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zm6 1.5V9h4.5L13 4.5z"/></svg></div>
-                  <span class="text-[11px] font-bold text-gray-600">Word</span>
-              </div>
-              <!-- Excel -->
-              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
-                  <div class="w-10 h-10 bg-green-50 text-green-600 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zm6 1.5V9h4.5L13 4.5z"/></svg></div>
-                  <span class="text-[11px] font-bold text-gray-600">Excel</span>
-              </div>
-              <!-- PowerPoint -->
-              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
-                  <div class="w-10 h-10 bg-orange-50 text-orange-600 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zm6 1.5V9h4.5L13 4.5z"/></svg></div>
-                  <span class="text-[11px] font-bold text-gray-600">PowerPoint</span>
-              </div>
-              <!-- Images -->
-              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
-                  <div class="w-10 h-10 bg-purple-50 text-purple-500 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></div>
-                  <span class="text-[11px] font-bold text-gray-600">Images</span>
-              </div>
-              <!-- Videos -->
-              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
-                  <div class="w-10 h-10 bg-indigo-50 text-indigo-500 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></div>
-                  <span class="text-[11px] font-bold text-gray-600">Videos</span>
-              </div>
-              <!-- ZIP -->
-              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
-                  <div class="w-10 h-10 bg-yellow-50 text-yellow-600 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg></div>
-                  <span class="text-[11px] font-bold text-gray-600">ZIP / RAR</span>
-              </div>
-              <!-- Text -->
-              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
-                  <div class="w-10 h-10 bg-gray-100 text-gray-600 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
-                  <span class="text-[11px] font-bold text-gray-600">Text Files</span>
-              </div>
-              <!-- Folders -->
-              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
-                  <div class="w-10 h-10 bg-blue-100 text-blue-500 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg></div>
-                  <span class="text-[11px] font-bold text-gray-600">Folders</span>
-              </div>
-              <!-- And More -->
-              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
-                  <div class="w-10 h-10 bg-gray-50 text-gray-400 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 12a2 2 0 11-4 0 2 2 0 014 0zM14 12a2 2 0 11-4 0 2 2 0 014 0zM22 12a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div>
-                  <span class="text-[11px] font-bold text-gray-600">And More</span>
-              </div>
-          </div>
-      </div>
-  </section>
-
-  <!-- LARGE FILES SECTION -->
-  <section class="w-full bg-white py-16 lg:py-20">
-      <div class="max-w-7xl mx-auto px-6 lg:px-8">
-          <div class="bg-[#f4f7ff] rounded-[2.5rem] py-12 px-6 sm:px-10 lg:py-16 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center relative overflow-hidden border border-blue-100/60 shadow-xs">
-              <!-- Left Text (col-span-6 or 7) -->
-              <div class="lg:col-span-6 z-10 text-left">
-                  <h3 class="text-brand-blue font-bold text-xs tracking-wider uppercase mb-3">Large files</h3>
-                  <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4 tracking-tight leading-tight">Stream Large Files &amp; 4K Videos Without Memory Limits</h2>
-                  <p class="text-gray-600 text-[15px] sm:text-base leading-relaxed mb-8 max-w-lg">
-                      No problem. FileLocker is designed to handle large files and folders, so you can protect videos, backups and other big files directly in your browser without first uploading them to a server.
-                  </p>
-                  <a href="/lock-file/" class="bg-brand-blue hover:bg-brand-blue-dark text-white font-bold py-3.5 px-8 rounded-full shadow-md shadow-blue-500/20 transition-transform hover:-translate-y-0.5 inline-flex items-center gap-2 text-sm">
-                      Protect a Large File <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                  </a>
-              </div>
-
-              <!-- Right Mockup: 3D Layered 4K Video Cards & Progress Modal (col-span-6 or 5) -->
-              <div class="lg:col-span-6 z-10 relative flex items-center justify-center py-6 px-4 sm:px-8">
-                  <!-- Background Tilted Video 1: 4K Mountain Landscape (Left, -rotate-12) -->
-                  <div class="absolute -left-1 sm:-left-3 md:-left-5 top-1/2 -translate-y-1/2 w-32 h-38 sm:w-36 sm:h-44 md:w-40 md:h-46 rounded-2xl overflow-hidden shadow-lg -rotate-12 border-2 border-white/95 z-0 pointer-events-none transition-transform duration-300">
-                      <img src="/images/mountain-4k.jpg" alt="4K Video Preview" class="w-full h-full object-cover" loading="lazy">
-                      <!-- 4K Badge -->
-                      <div class="absolute top-2.5 left-2.5 bg-black/75 backdrop-blur-xs text-white text-[10px] font-black tracking-wider px-2 py-0.5 rounded-md shadow-xs">
-                          4K
-                      </div>
-                  </div>
-
-                  <!-- Background Tilted Video 2: Forest Lake Landscape (Right, rotate-12) -->
-                  <div class="absolute -right-1 sm:-right-3 md:-right-5 top-1/2 -translate-y-1/2 w-32 h-38 sm:w-36 sm:h-44 md:w-40 md:h-46 rounded-2xl overflow-hidden shadow-lg rotate-12 border-2 border-white/95 z-0 pointer-events-none transition-transform duration-300">
-                      <img src="/images/forest-lake.jpg" alt="Video Preview" class="w-full h-full object-cover" loading="lazy">
-                      <!-- Center Circular Play Button -->
-                      <div class="absolute inset-0 flex items-center justify-center">
-                          <div class="w-9 h-9 rounded-full bg-white shadow-lg flex items-center justify-center text-brand-blue pl-0.5">
-                              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                          </div>
-                      </div>
-                  </div>
-
-                  <!-- Central Elevated White Progress Card (Foreground) -->
-                  <div class="relative z-10 bg-white rounded-3xl p-6 sm:p-7 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.08),0_2px_8px_rgba(0,0,0,0.02)] border border-gray-100/90 w-full max-w-[420px]">
-                      <!-- Header Row: Icon + File Name + Processing Pill -->
-                      <div class="flex items-center justify-between gap-3 mb-5">
-                          <div class="flex items-center gap-3.5 min-w-0">
-                              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#7C3AED] via-[#6366F1] to-[#4F46E5] text-white flex items-center justify-center shadow-md shadow-indigo-500/25 flex-shrink-0">
-                                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                                  </svg>
-                              </div>
-                              <div class="text-left min-w-0">
-                                  <h4 class="font-bold text-gray-900 text-sm sm:text-base leading-snug truncate">vacation-video.mp4</h4>
-                                  <p class="text-xs text-gray-400 font-medium mt-0.5">1.82 GB</p>
-                              </div>
-                          </div>
-                          <!-- Processing Pill -->
-                          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-brand-blue text-xs font-semibold border border-blue-100/80 flex-shrink-0 shadow-xs">
-                              <svg class="w-3.5 h-3.5 animate-spin text-brand-blue" fill="none" viewBox="0 0 24 24">
-                                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
-                                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-                              </svg>
-                              <span>Processing...</span>
-                          </div>
-                      </div>
-                      
-                      <!-- Progress Bar -->
-                      <div class="relative w-full h-2 bg-gray-100 rounded-full mb-4 overflow-hidden">
-                          <div class="absolute top-0 left-0 h-full bg-brand-blue rounded-full w-[78%]"></div>
-                      </div>
-                      
-                      <!-- Bottom Stats Row -->
-                      <div class="flex justify-between items-center text-xs pt-0.5">
-                          <div class="text-brand-blue font-medium text-xs truncate mr-2">
-                              Processing locally in your browser...
-                          </div>
-                          <div class="text-gray-500 font-medium whitespace-nowrap">78% &bull; 00:42 remaining</div>
-                      </div>
-                  </div>
-              </div>
-              
-              <!-- Subtle Background Light Diffuser -->
-              <div class="absolute top-0 right-0 w-[400px] h-[400px] bg-white/40 blur-[100px] rounded-full pointer-events-none"></div>
-          </div>
-      </div>
-  </section>
-
-  <!-- POPULAR GUIDES -->
-  <section class="w-full bg-white py-24 border-t border-gray-100">
-      <div class="max-w-7xl mx-auto px-6 lg:px-8">
-          <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
-              <div>
-                  <h3 class="text-brand-blue font-bold text-xs tracking-wider uppercase mb-3">Popular guides</h3>
-                  <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-2 tracking-tight">Step-by-Step File & Folder Protection Guides</h2>
-                  <p class="text-gray-500 text-lg">Detailed step-by-step guides for locking specific file types and directories.</p>
-              </div>
-              <a href="/guides/" class="text-brand-blue font-bold hover:underline flex items-center gap-1 pb-1">
-                  Browse all guides <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-              </a>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              <!-- Guide 1: Master Pillar -->
-              <a href="/guides/how-to-password-protect-files/" class="bg-white border border-gray-100 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-xl hover:border-blue-100 transition-all group flex flex-col h-full ring-1 ring-blue-100">
-                  <div class="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center mb-6">
-                      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                  </div>
-                  <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-blue-50 text-brand-blue text-[10px] font-bold uppercase tracking-wider mb-2 w-fit">Master Pillar</div>
-                  <h4 class="font-bold text-gray-900 text-lg mb-2 group-hover:text-brand-blue transition-colors">How to Password Protect Any File</h4>
-                  <p class="text-gray-500 text-sm mb-6 flex-grow">The ultimate tutorial for locking any file format or folder.</p>
-                  <div class="text-brand-blue font-bold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                      Read guide <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                  </div>
-              </a>
-              <!-- Guide 2: Folder Guide -->
-              <a href="/guides/how-to-password-protect-a-folder/" class="bg-white border border-gray-100 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-xl hover:border-teal-100 transition-all group flex flex-col h-full ring-1 ring-teal-100">
-                  <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-6">
-                      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
-                  </div>
-                  <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 text-[10px] font-bold uppercase tracking-wider mb-2 w-fit">Folder Master</div>
-                  <h4 class="font-bold text-gray-900 text-lg mb-2 group-hover:text-teal-600 transition-colors">How to Password Protect a Folder</h4>
-                  <p class="text-gray-500 text-sm mb-6 flex-grow">Lock folders in Windows 11, Mac, and online with AES-GCM.</p>
-                  <div class="text-teal-600 font-bold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                      Read guide <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                  </div>
-              </a>
-              <!-- Guide 3: Google Drive & Cloud -->
-              <a href="/guides/password-protect-google-drive-files/" class="bg-white border border-gray-100 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-xl hover:border-blue-100 transition-all group flex flex-col h-full">
-                  <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-6">
-                      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
-                  </div>
-                  <h4 class="font-bold text-gray-900 text-lg mb-2 group-hover:text-brand-blue transition-colors">Protect Google Drive Files</h4>
-                  <p class="text-gray-500 text-sm mb-6 flex-grow">Encrypt files before uploading to Drive, Dropbox, or OneDrive.</p>
-                  <div class="text-brand-blue font-bold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                      Read guide <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                  </div>
-              </a>
-              <!-- Guide 4: Secure File Sharing -->
-              <a href="/guides/secure-file-sharing/" class="bg-white border border-gray-100 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-xl hover:border-emerald-100 transition-all group flex flex-col h-full">
-                  <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-6">
-                      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-                  </div>
-                  <h4 class="font-bold text-gray-900 text-lg mb-2 group-hover:text-emerald-600 transition-colors">Secure File Sharing &amp; Email</h4>
-                  <p class="text-gray-500 text-sm mb-6 flex-grow">Send encrypted attachments with out-of-band passwords.</p>
-                  <div class="text-emerald-600 font-bold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                      Read guide <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                  </div>
-              </a>
-              <!-- Guide 5: Word Document -->
-              <a href="/guides/password-protect-word-document/" class="bg-white border border-gray-100 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-xl hover:border-blue-100 transition-all group flex flex-col h-full">
-                  <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
-                      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zm6 1.5V9h4.5L13 4.5z"/></svg>
-                  </div>
-                  <h4 class="font-bold text-gray-900 text-lg mb-2 group-hover:text-brand-blue transition-colors">Protect a Word Document</h4>
-                  <p class="text-gray-500 text-sm mb-6 flex-grow">Encrypt .docx files in-browser without Microsoft 365.</p>
-                  <div class="text-brand-blue font-bold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                      Read guide <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                  </div>
-              </a>
-              <!-- Guide 6: Excel Spreadsheet -->
-              <a href="/guides/password-protect-excel/" class="bg-white border border-gray-100 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-xl hover:border-blue-100 transition-all group flex flex-col h-full">
-                  <div class="w-12 h-12 rounded-xl bg-green-50 text-green-600 flex items-center justify-center mb-6">
-                      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                  </div>
-                  <h4 class="font-bold text-gray-900 text-lg mb-2 group-hover:text-brand-blue transition-colors">How to Password Protect Excel</h4>
-                  <p class="text-gray-500 text-sm mb-6 flex-grow">Lock XLSX spreadsheets and workbook data securely.</p>
-                  <div class="text-brand-blue font-bold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                      Read guide <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                  </div>
-              </a>
-              <!-- Guide 7: PDF Document -->
-              <a href="/guides/password-protect-pdf/" class="bg-white border border-gray-100 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-xl hover:border-blue-100 transition-all group flex flex-col h-full">
-                  <div class="w-12 h-12 rounded-xl bg-red-50 text-red-500 flex items-center justify-center mb-6">
-                      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zm6 1.5V9h4.5L13 4.5z"/></svg>
-                  </div>
-                  <h4 class="font-bold text-gray-900 text-lg mb-2 group-hover:text-brand-blue transition-colors">How to Password Protect a PDF</h4>
-                  <p class="text-gray-500 text-sm mb-6 flex-grow">Keep your PDF documents safe with a password.</p>
-                  <div class="text-brand-blue font-bold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                      Read guide <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                  </div>
-              </a>
-              <!-- Guide 8: ZIP File -->
-              <a href="/guides/password-protect-zip/" class="bg-white border border-gray-100 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-xl hover:border-blue-100 transition-all group flex flex-col h-full">
-                  <div class="w-12 h-12 rounded-xl bg-yellow-50 text-yellow-600 flex items-center justify-center mb-6">
-                      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
-                  </div>
-                  <h4 class="font-bold text-gray-900 text-lg mb-2 group-hover:text-brand-blue transition-colors">How to Password Protect a ZIP File</h4>
-                  <p class="text-gray-500 text-sm mb-6 flex-grow">Protect ZIP archives on Windows, Mac, or online.</p>
-                  <div class="text-brand-blue font-bold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                      Read guide <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                  </div>
-              </a>
-          </div>
-      </div>
-  </section>
-
-  <!-- FAQ SECTION -->
-  <section class="w-full bg-[#f8fafc] py-24 border-t border-gray-100">
-      <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-16">
-          <!-- Left: Text -->
-          <div class="lg:col-span-4">
-              <h3 class="text-brand-blue font-bold text-xs tracking-wider uppercase mb-3">FAQ</h3>
-              <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4 tracking-tight">Frequently Asked Questions About File Locker Online</h2>
-              <p class="text-gray-500 text-lg mb-10">Everything you need to know about FileLocker.</p>
-              <a href="/faq/" class="bg-white hover:bg-gray-50 text-gray-700 font-bold py-3.5 px-8 rounded-full border border-gray-200 shadow-sm transition-transform hover:-translate-y-0.5 inline-flex items-center gap-2">
-                  View all FAQs <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-              </a>
-          </div>
-
-          <!-- Right: Accordion -->
-          <div class="lg:col-span-8 flex flex-col">
-              <div class="border-b border-gray-200">
-                  <details class="group py-5" open>
-                      <summary class="flex items-center justify-between font-bold text-gray-900 cursor-pointer outline-none marker:hidden">
-                          <span class="text-lg">Is FileLocker free to use?</span>
-                          <span class="text-brand-blue transform transition-transform group-open:rotate-45">
-                              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                          </span>
-                      </summary>
-                      <div class="pt-4 pb-2 text-gray-600 text-[15px] leading-relaxed">
-                          Yes. FileLocker provides browser-based tools for password protecting and opening supported FileLocker files.
-                      </div>
-                  </details>
-              </div>
-              <div class="border-b border-gray-200">
-                  <details class="group py-5">
-                      <summary class="flex items-center justify-between font-bold text-gray-900 cursor-pointer outline-none marker:hidden">
-                          <span class="text-lg">Are my files uploaded to a server?</span>
-                          <span class="text-brand-blue transform transition-transform group-open:rotate-45">
-                              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                          </span>
-                      </summary>
-                      <div class="pt-4 pb-2 text-gray-600 text-[15px] leading-relaxed">
-                          No. FileLocker processes your files locally in your browser. Your selected files are not uploaded to a FileLocker server for processing.
-                      </div>
-                  </details>
-              </div>
-              <div class="border-b border-gray-200">
-                  <details class="group py-5">
-                      <summary class="flex items-center justify-between font-bold text-gray-900 cursor-pointer outline-none marker:hidden">
-                          <span class="text-lg">What types of files can I protect?</span>
-                          <span class="text-brand-blue transform transition-transform group-open:rotate-45">
-                              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                          </span>
-                      </summary>
-                      <div class="pt-4 pb-2 text-gray-600 text-[15px] leading-relaxed">
-                          You can use FileLocker with many common file types, including documents, photos, videos, archives, and other files.
-                      </div>
-                  </details>
-              </div>
-              <div class="border-b border-gray-200">
-                  <details class="group py-5">
-                      <summary class="flex items-center justify-between font-bold text-gray-900 cursor-pointer outline-none marker:hidden">
-                          <span class="text-lg">Can I protect a folder?</span>
-                          <span class="text-brand-blue transform transition-transform group-open:rotate-45">
-                              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                          </span>
-                      </summary>
-                      <div class="pt-4 pb-2 text-gray-600 text-[15px] leading-relaxed">
-                          Yes. You can select a folder and protect its contents with a single password while preserving its folder structure.
-                      </div>
-                  </details>
-              </div>
-              <div class="border-b border-gray-200">
-                  <details class="group py-5">
-                      <summary class="flex items-center justify-between font-bold text-gray-900 cursor-pointer outline-none marker:hidden">
-                          <span class="text-lg">What happens if I forget my password?</span>
-                          <span class="text-brand-blue transform transition-transform group-open:rotate-45">
-                              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                          </span>
-                      </summary>
-                      <div class="pt-4 pb-2 text-gray-600 text-[15px] leading-relaxed">
-                          FileLocker does not store your password. If you forget it, the protected file cannot be opened through FileLocker.
-                      </div>
-                  </details>
-              </div>
-          </div>
-      </div>
-  </section>
-
-  <!-- BOTTOM CTA SECTION -->
-  <section class="w-full bg-white py-12 lg:py-16 px-4 sm:px-6">
-      <div class="max-w-6xl mx-auto bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 rounded-2xl md:rounded-3xl py-10 sm:py-12 md:py-14 px-6 sm:px-10 text-center relative overflow-hidden border border-blue-400/20 shadow-xl shadow-blue-900/10">
-          
-          <!-- Subtle top illumination -->
-          <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/15 via-transparent to-transparent pointer-events-none"></div>
-
-          <!-- Elegant geometric hairline waves: Left -->
-          <svg class="absolute -left-4 sm:left-0 top-0 h-full w-44 sm:w-64 md:w-80 pointer-events-none opacity-20 sm:opacity-25" viewBox="0 0 320 200" fill="none">
-              <path d="M-40,190 C40,160 90,110 120,-20" stroke="white" stroke-width="1.2" />
-              <path d="M-40,210 C50,175 110,120 145,-20" stroke="white" stroke-width="1.2" />
-              <path d="M-40,230 C60,190 130,130 170,-20" stroke="white" stroke-width="1.2" />
-              <path d="M-40,250 C70,205 150,140 195,-20" stroke="white" stroke-width="1.2" />
-              <path d="M-40,270 C80,220 170,150 220,-20" stroke="white" stroke-width="1.2" />
-          </svg>
-
-          <!-- Elegant geometric hairline waves: Right -->
-          <svg class="absolute -right-4 sm:right-0 bottom-0 h-full w-44 sm:w-64 md:w-80 pointer-events-none opacity-20 sm:opacity-25 rotate-180" viewBox="0 0 320 200" fill="none">
-              <path d="M-40,190 C40,160 90,110 120,-20" stroke="white" stroke-width="1.2" />
-              <path d="M-40,210 C50,175 110,120 145,-20" stroke="white" stroke-width="1.2" />
-              <path d="M-40,230 C60,190 130,130 170,-20" stroke="white" stroke-width="1.2" />
-              <path d="M-40,250 C70,205 150,140 195,-20" stroke="white" stroke-width="1.2" />
-              <path d="M-40,270 C80,220 170,150 220,-20" stroke="white" stroke-width="1.2" />
-          </svg>
-
-          <!-- Content -->
-          <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
-              <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-3 tracking-tight">
-                  Lock Any File or Folder Online Now
-              </h2>
-              <p class="text-blue-100/90 text-sm sm:text-base mb-7 sm:mb-8 font-normal max-w-lg leading-relaxed">
-                  100% private client-side encryption. Zero server uploads, no account required, completely free.
-              </p>
-              
-              <div class="flex flex-col sm:flex-row gap-3.5 sm:gap-4 justify-center items-center w-full sm:w-auto">
-                  <a href="/lock-file/" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-blue-50 text-brand-blue font-bold text-sm px-6 sm:px-7 py-3 rounded-full shadow-md shadow-black/10 transition-all hover:scale-[1.02] active:scale-[0.98]">
-                      Protect a File
-                      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                      </svg>
-                  </a>
-                  <a href="/lock-folder/" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 hover:border-white/40 text-white font-semibold text-sm px-6 sm:px-7 py-3 rounded-full backdrop-blur-xs transition-all hover:scale-[1.02] active:scale-[0.98]">
-                      Protect a Folder
-                      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                      </svg>
-                  </a>
-              </div>
-          </div>
-      </div>
-  </section>
-
-</Layout>
+﻿---
+import Layout from '../layouts/Layout.astro';
+import ProvisioningApp from '../components/ProvisioningApp';
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "isPartOf": { "@id": "https://filelocker.online/#website" },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is FileLocker free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FileLocker provides browser-based tools for password protecting and opening supported FileLocker files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my files uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FileLocker processes your files locally in your browser. Your selected files are not uploaded to a FileLocker server for processing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I password protect a folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can select a folder and protect its contents with a single password while preserving its folder structure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What types of files can I protect?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can use FileLocker with many common file types, including documents, photos, videos, archives, and other files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I protect large files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FileLocker is designed to work with large files by processing data in smaller parts instead of loading the entire file into memory at once."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to install software?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FileLocker runs in your web browser, so there is no separate application to install."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I forget my password?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FileLocker does not store your password. If you forget it, the protected file cannot be opened through FileLocker."
+      }
+    }
+  ]
+};
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "FileLocker",
+  "url": "https://filelocker.online/",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Browsers with File System Access API support",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free online tool to password protect and encrypt files and folders directly in your browser, without server uploads, software installation, or an account.",
+  "isPartOf": { "@id": "https://filelocker.online/#website" }
+};
+---
+
+<Layout
+  title="File Locker Online — Free Browser File Vault & Encryption | FileLocker"
+  description="The free zero-knowledge online file locker. Password protect files and entire folders directly in your browser with private AES-256 encryption. Zero uploads."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(webAppSchema)} />
+
+  <!-- HERO SECTION -->
+  <section class="w-full relative overflow-hidden bg-white pt-20 pb-32 lg:pt-32 lg:pb-40">
+      <!-- Background elements -->
+      <div class="absolute top-0 right-0 w-full md:w-1/2 h-full bg-gradient-to-bl from-blue-50/80 to-transparent rounded-bl-[150px] -z-10 pointer-events-none"></div>
+      <div class="absolute -top-20 right-10 w-[500px] h-[500px] bg-brand-blue/5 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-10 left-10 w-96 h-96 bg-purple-400/5 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8 items-center">
+          <!-- Left: Text -->
+          <div class="flex flex-col items-start text-left z-10">
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gray-50 border border-gray-200 text-xs font-semibold text-gray-600 mb-6 shadow-sm">
+                  <span class="bg-blue-100 text-brand-blue px-2 py-0.5 rounded-md font-bold text-[10px] uppercase tracking-wide">Free</span>
+                  <span>• No account • No installation</span>
+              </div>
+              
+              <h1 class="text-[2.75rem] md:text-6xl lg:text-[4rem] font-extrabold text-gray-900 leading-[1.05] mb-6 tracking-tight">
+                  The Zero-Knowledge <span class="text-brand-blue">Online File Locker</span>.
+              </h1>
+              
+              <p class="text-lg md:text-xl text-gray-500 mb-8 max-w-lg leading-relaxed font-medium">
+                  Password protect sensitive files and entire folders directly in your browser. 100% private in-browser AES-256 encryption — zero server uploads, no account required, and completely free.
+              </p>
+              
+              <!-- Zero-Knowledge Definition Card (AEO & Featured Snippets) -->
+              <div class="mb-10 p-3.5 sm:p-4 rounded-2xl bg-blue-50/70 border border-blue-100 max-w-lg text-left">
+                  <p class="text-[11px] font-bold text-brand-blue uppercase tracking-wider mb-1">Zero-Knowledge Cryptography</p>
+                  <p class="text-xs text-slate-700 leading-relaxed">
+                      FileLocker derives authenticated keys using <strong>Argon2id (64MB RAM)</strong> and encrypts files locally via the <strong>Web Crypto API (AES-256-GCM)</strong>. Zero bytes ever leave your device.
+                  </p>
+              </div>
+              
+              <div class="flex flex-col sm:flex-row items-center gap-4 mb-10">
+                  <a href="/lock-file/" class="w-full sm:w-auto bg-brand-blue hover:bg-brand-blue-dark text-white font-bold py-3.5 px-8 rounded-full shadow-lg shadow-blue-500/30 transition-transform hover:-translate-y-0.5 flex items-center justify-center gap-2 text-base">
+                      Protect a File <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                  </a>
+                  <a href="/unlock-file/" class="w-full sm:w-auto text-center bg-white hover:bg-gray-50 text-gray-700 font-bold py-3.5 px-8 rounded-full border border-gray-200 shadow-sm transition-transform hover:-translate-y-0.5 text-base">
+                      Unlock a File
+                  </a>
+              </div>
+              
+              <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold text-gray-500">
+                  <div class="flex items-center gap-2">
+                      <svg class="w-5 h-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                      No installation
+                  </div>
+                  <div class="flex items-center gap-2">
+                      <svg class="w-5 h-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                      No account
+                  </div>
+                  <div class="flex items-center gap-2">
+                      <svg class="w-5 h-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                      Files stay on your device
+                  </div>
+              </div>
+          </div>
+
+          <!-- Right: Widget & Floating elements -->
+          <div class="relative w-full h-[450px] lg:h-[550px] flex items-center justify-center z-10 lg:pl-10">
+              <!-- Decorative floating icons -->
+              <div class="hidden md:block absolute top-10 left-0 w-24 h-24 bg-blue-500 rounded-2xl shadow-xl shadow-blue-500/20 transform -rotate-12 animate-[bounce_5s_infinite]">
+                  <svg class="w-12 h-12 text-white m-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+              </div>
+              <div class="hidden md:flex absolute bottom-12 -left-4 w-16 h-16 bg-yellow-50 rounded-2xl shadow-lg border border-yellow-100 transform rotate-12 items-center justify-center">
+                  <svg class="w-8 h-8 text-yellow-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+              </div>
+              <div class="hidden md:block absolute top-1/4 right-0 lg:-right-8 w-20 h-20 bg-purple-500 rounded-2xl shadow-xl shadow-purple-500/20 transform rotate-12 animate-[bounce_6s_infinite]">
+                  <svg class="w-10 h-10 text-white m-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              </div>
+
+              <!-- Main App Card -->
+              <div class="w-full max-w-[480px] bg-white/90 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)] rounded-[2rem] border border-white/80 relative overflow-hidden flex flex-col z-20">
+                  <ProvisioningApp client:load initialMode="both" hideHeader={true} />
+                  <div class="text-center py-4 bg-gray-50/80 border-t border-gray-100 text-[12px] text-gray-500 font-medium flex items-center justify-center gap-1.5 mt-auto z-10 relative">
+                      <svg class="w-4 h-4 text-brand-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                      Your files are processed locally. Nothing is uploaded.
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- HOW TO SEO SECTION -->
+  <section class="w-full bg-[#f8fafc] py-20 lg:py-24 border-t border-gray-100">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+          <div class="mb-14 max-w-2xl text-left">
+              <h3 class="text-brand-blue font-bold text-xs tracking-wider uppercase mb-3">How it works</h3>
+              <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4 tracking-tight">How FileLocker Works: Three Steps to Lock Any File or Folder</h2>
+              <p class="text-gray-500 text-lg leading-relaxed">Protect documents, photos, videos, or archives directly from your browser without installing software. Your files are processed entirely on your device and are never uploaded to our servers.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 relative items-stretch">
+              <!-- Connecting dashed line on desktop -->
+              <div class="hidden md:block absolute top-1/2 -translate-y-1/2 left-[12%] right-[12%] border-t-2 border-dashed border-blue-200/70 z-0 pointer-events-none"></div>
+
+              <!-- Step 1 -->
+              <div class="bg-white rounded-2xl md:rounded-3xl p-5 lg:p-6 border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-lg hover:border-blue-100 transition-all duration-300 relative z-10 flex flex-col items-start text-left group">
+                  <!-- Step Badge 01 -->
+                  <div class="w-7 h-7 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center text-[11px] font-bold border border-blue-100 mb-3 shadow-xs">
+                      01
+                  </div>
+
+                  <!-- Squircle Icon -->
+                  <div class="w-11 h-11 mb-3 bg-blue-50/90 rounded-xl flex items-center justify-center text-brand-blue group-hover:scale-105 transition-transform border border-blue-100/50">
+                      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                  </div>
+
+                  <!-- Content (Left Aligned) -->
+                  <h3 class="font-bold text-gray-900 text-lg mb-1 text-left">Select a File</h3>
+                  <p class="text-gray-500 text-xs sm:text-sm leading-relaxed text-left">Pick a file or folder you want to protect.</p>
+
+                  <!-- Arrow to next step (Desktop) -->
+                  <div class="hidden md:flex absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white border border-blue-100 shadow-sm items-center justify-center text-brand-blue">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                      </svg>
+                  </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="bg-white rounded-2xl md:rounded-3xl p-5 lg:p-6 border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-lg hover:border-purple-100 transition-all duration-300 relative z-10 flex flex-col items-start text-left group">
+                  <!-- Step Badge 02 -->
+                  <div class="w-7 h-7 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center text-[11px] font-bold border border-blue-100 mb-3 shadow-xs">
+                      02
+                  </div>
+
+                  <!-- Squircle Icon -->
+                  <div class="w-11 h-11 mb-3 bg-purple-50/90 rounded-xl flex items-center justify-center text-purple-600 group-hover:scale-105 transition-transform border border-purple-100/50">
+                      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                      </svg>
+                  </div>
+
+                  <!-- Content (Left Aligned) -->
+                  <h3 class="font-bold text-gray-900 text-lg mb-1 text-left">Set a Password</h3>
+                  <p class="text-gray-500 text-xs sm:text-sm leading-relaxed text-left">Type a secure password to lock your items.</p>
+
+                  <!-- Arrow to next step (Desktop) -->
+                  <div class="hidden md:flex absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white border border-blue-100 shadow-sm items-center justify-center text-brand-blue">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                      </svg>
+                  </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="bg-white rounded-2xl md:rounded-3xl p-5 lg:p-6 border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-lg hover:border-green-100 transition-all duration-300 relative z-10 flex flex-col items-start text-left group">
+                  <!-- Step Badge 03 -->
+                  <div class="w-7 h-7 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center text-[11px] font-bold border border-blue-100 mb-3 shadow-xs">
+                      03
+                  </div>
+
+                  <!-- Squircle Icon -->
+                  <div class="w-11 h-11 mb-3 bg-green-50/90 rounded-xl flex items-center justify-center text-green-500 group-hover:scale-105 transition-transform border border-green-100/50">
+                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M7 3h7l5 5v13a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zm6 1.5V9h4.5L13 4.5z"/><path d="M9 13h6l-3 4z"/><path d="M11 9h2v4h-2z"/>
+                      </svg>
+                  </div>
+
+                  <!-- Content (Left Aligned) -->
+                  <h3 class="font-bold text-gray-900 text-lg mb-1 text-left">Save It</h3>
+                  <p class="text-gray-500 text-xs sm:text-sm leading-relaxed text-left">Download your protected file and share it anywhere.</p>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- WHY USE FILELOCKER -->
+  <section class="w-full bg-white py-24 overflow-hidden">
+      <div class="max-w-[1200px] mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+          <!-- Left: Text & Features Grid -->
+          <div>
+              <h3 class="text-brand-blue font-bold text-[11px] tracking-wider uppercase mb-3">Why FileLocker</h3>
+              <h2 class="text-4xl md:text-[2.75rem] leading-[1.1] font-extrabold text-gray-900 mb-4 tracking-tight">A 100% Client-Side File Locker: Zero Cloud Uploads</h2>
+              <p class="text-gray-600 text-lg md:text-[17px] mb-12 max-w-md leading-relaxed">
+                  A fast and easy way to password protect your files without installing any software.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                  <!-- Feature 1 -->
+                  <div class="bg-white border border-gray-100/90 py-3 px-4 rounded-xl sm:rounded-2xl flex flex-col justify-center shadow-xs hover:shadow-md hover:border-gray-200 transition-all">
+                      <div class="flex items-center gap-3 mb-1">
+                          <div class="w-8 h-8 rounded-full bg-orange-50 flex items-center justify-center flex-shrink-0 text-orange-500">
+                              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                          </div>
+                          <h4 class="font-bold text-gray-900 text-[14px] sm:text-[15px]">No Installation</h4>
+                      </div>
+                      <p class="text-xs sm:text-[13px] text-gray-500 pl-11 leading-normal">Works directly in your browser.</p>
+                  </div>
+                  <!-- Feature 2 -->
+                  <div class="bg-white border border-gray-100/90 py-3 px-4 rounded-xl sm:rounded-2xl flex flex-col justify-center shadow-xs hover:shadow-md hover:border-gray-200 transition-all">
+                      <div class="flex items-center gap-3 mb-1">
+                          <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0 text-brand-blue">
+                              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                          </div>
+                          <h4 class="font-bold text-gray-900 text-[14px] sm:text-[15px]">No Account</h4>
+                      </div>
+                      <p class="text-xs sm:text-[13px] text-gray-500 pl-11 leading-normal">No sign up or personal data.</p>
+                  </div>
+                  <!-- Feature 3 -->
+                  <div class="bg-white border border-gray-100/90 py-3 px-4 rounded-xl sm:rounded-2xl flex flex-col justify-center shadow-xs hover:shadow-md hover:border-gray-200 transition-all">
+                      <div class="flex items-center gap-3 mb-1">
+                          <div class="w-8 h-8 rounded-full bg-green-50 flex items-center justify-center flex-shrink-0 text-green-500">
+                              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                          </div>
+                          <h4 class="font-bold text-gray-900 text-[14px] sm:text-[15px]">Your Files Stay on Device</h4>
+                      </div>
+                      <p class="text-xs sm:text-[13px] text-gray-500 pl-11 leading-normal">Processed locally in your browser.</p>
+                  </div>
+                  <!-- Feature 4 -->
+                  <div class="bg-white border border-gray-100/90 py-3 px-4 rounded-xl sm:rounded-2xl flex flex-col justify-center shadow-xs hover:shadow-md hover:border-gray-200 transition-all">
+                      <div class="flex items-center gap-3 mb-1">
+                          <div class="w-8 h-8 rounded-full bg-purple-50 flex items-center justify-center flex-shrink-0 text-purple-500">
+                              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76 12 7.4l1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/></svg>
+                          </div>
+                          <h4 class="font-bold text-gray-900 text-[14px] sm:text-[15px]">Completely Free</h4>
+                      </div>
+                      <p class="text-xs sm:text-[13px] text-gray-500 pl-11 leading-normal">Use it as much as you want.</p>
+                  </div>
+              </div>
+          </div>
+
+          <!-- Right: Illustration -->
+          <div class="relative w-full h-[450px] flex items-center justify-center">
+              <!-- Background shapes -->
+              <!-- Orange blob -->
+              <div class="absolute -left-6 top-12 w-[260px] h-[280px] bg-gradient-to-br from-[#fff0e6] to-[#ffe0cc] rounded-[45%_55%_65%_35%/45%_50%_65%_55%] transform -rotate-12 pointer-events-none"></div>
+              
+              <!-- Purple blob -->
+              <div class="absolute -right-12 bottom-12 w-[240px] h-[260px] bg-gradient-to-br from-[#efe8ff] to-[#ddd0ff] rounded-[60%_40%_30%_70%/60%_30%_70%_40%] transform rotate-12 pointer-events-none"></div>
+              
+              <!-- Floating sphere -->
+              <div class="absolute top-2 right-8 w-11 h-11 bg-gradient-to-br from-[#f0ebff] to-[#dbccff] rounded-full shadow-[inset_0_-3px_8px_rgba(0,0,0,0.06),0_10px_20px_rgba(0,0,0,0.05)] pointer-events-none"></div>
+              
+              <!-- Window Mockup -->
+              <div class="relative w-full max-w-[460px] bg-[#f8fafc] rounded-[1.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)] border border-gray-200 overflow-hidden transform rotate-2 transition-transform hover:rotate-0">
+                  <!-- Browser Header -->
+                  <div class="h-14 border-b border-gray-200 bg-white px-5 flex items-center justify-between">
+                      <div class="flex items-center gap-1.5">
+                          <div class="w-3 h-3 rounded-full bg-[#ff5f56]"></div>
+                          <div class="w-3 h-3 rounded-full bg-[#ffbd2e]"></div>
+                          <div class="w-3 h-3 rounded-full bg-[#27c93f]"></div>
+                      </div>
+                      <div class="flex items-center">
+                          <img src="/filelocker-logo-main.svg" alt="FileLocker" class="h-5.5 w-auto" />
+                      </div>
+                      <div class="flex items-center gap-3 text-gray-400">
+                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                      </div>
+                  </div>
+                  <!-- Content -->
+                  <div class="p-16 flex flex-col items-center justify-center bg-white h-[280px]">
+                      <div class="relative mb-8 transform hover:scale-105 transition-transform duration-300">
+                          <svg class="w-36 h-36 text-blue-500 drop-shadow-2xl" fill="currentColor" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                          <div class="absolute -bottom-2 -right-4 w-12 h-12 bg-[#ffb020] rounded-[0.8rem] shadow-xl border-[3px] border-white flex items-center justify-center">
+                              <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C9.243 2 7 4.243 7 7v3H6c-1.103 0-2 .897-2 2v8c0 1.103.897 2 2 2h12c1.103 0 2-.897 2-2v-8c0-1.103-.897-2-2-2h-1V7c0-2.757-2.243-5-5-5zm-3 5c0-1.654 1.346-3 3-3s3 1.346 3 3v3H9V7z"/></svg>
+                          </div>
+                      </div>
+                      <div class="bg-white shadow-[0_4px_15px_rgba(0,0,0,0.08)] border border-gray-100 px-6 py-3 rounded-full font-bold text-sm text-gray-800">document.pdf.vault</div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- SUPPORTS ALL FILE TYPES -->
+  <section class="w-full bg-[#f8fafc] py-24 border-t border-gray-100">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <!-- Left: Text -->
+          <div>
+              <h3 class="text-brand-blue font-bold text-xs tracking-wider uppercase mb-3">Supports all file types</h3>
+              <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6 tracking-tight">Password Protect Any File Format: PDFs, Word, Excel, ZIP & Folders</h2>
+              <p class="text-gray-500 text-lg leading-relaxed max-w-lg">
+                  FileLocker can protect almost any type of file or folder, including documents, images, videos, archives, and more. You don't need a separate tool for every file type. Choose the file or folder you want to protect and create a password.
+              </p>
+          </div>
+
+          <!-- Right: Grid of icons -->
+          <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-4">
+              <!-- PDF -->
+              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
+                  <div class="w-10 h-10 bg-red-50 text-red-500 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zm6 1.5V9h4.5L13 4.5z"/></svg></div>
+                  <span class="text-[11px] font-bold text-gray-600">PDF</span>
+              </div>
+              <!-- Word -->
+              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
+                  <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zm6 1.5V9h4.5L13 4.5z"/></svg></div>
+                  <span class="text-[11px] font-bold text-gray-600">Word</span>
+              </div>
+              <!-- Excel -->
+              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
+                  <div class="w-10 h-10 bg-green-50 text-green-600 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zm6 1.5V9h4.5L13 4.5z"/></svg></div>
+                  <span class="text-[11px] font-bold text-gray-600">Excel</span>
+              </div>
+              <!-- PowerPoint -->
+              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
+                  <div class="w-10 h-10 bg-orange-50 text-orange-600 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zm6 1.5V9h4.5L13 4.5z"/></svg></div>
+                  <span class="text-[11px] font-bold text-gray-600">PowerPoint</span>
+              </div>
+              <!-- Images -->
+              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
+                  <div class="w-10 h-10 bg-purple-50 text-purple-500 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></div>
+                  <span class="text-[11px] font-bold text-gray-600">Images</span>
+              </div>
+              <!-- Videos -->
+              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
+                  <div class="w-10 h-10 bg-indigo-50 text-indigo-500 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></div>
+                  <span class="text-[11px] font-bold text-gray-600">Videos</span>
+              </div>
+              <!-- ZIP -->
+              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
+                  <div class="w-10 h-10 bg-yellow-50 text-yellow-600 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg></div>
+                  <span class="text-[11px] font-bold text-gray-600">ZIP / RAR</span>
+              </div>
+              <!-- Text -->
+              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
+                  <div class="w-10 h-10 bg-gray-100 text-gray-600 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+                  <span class="text-[11px] font-bold text-gray-600">Text Files</span>
+              </div>
+              <!-- Folders -->
+              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
+                  <div class="w-10 h-10 bg-blue-100 text-blue-500 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg></div>
+                  <span class="text-[11px] font-bold text-gray-600">Folders</span>
+              </div>
+              <!-- And More -->
+              <div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shadow-sm hover:shadow-md transition-shadow">
+                  <div class="w-10 h-10 bg-gray-50 text-gray-400 rounded-lg flex items-center justify-center"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 12a2 2 0 11-4 0 2 2 0 014 0zM14 12a2 2 0 11-4 0 2 2 0 014 0zM22 12a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div>
+                  <span class="text-[11px] font-bold text-gray-600">And More</span>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- LARGE FILES SECTION -->
+  <section class="w-full bg-white py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+          <div class="bg-[#f4f7ff] rounded-[2.5rem] py-12 px-6 sm:px-10 lg:py-16 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center relative overflow-hidden border border-blue-100/60 shadow-xs">
+              <!-- Left Text (col-span-6 or 7) -->
+              <div class="lg:col-span-6 z-10 text-left">
+                  <h3 class="text-brand-blue font-bold text-xs tracking-wider uppercase mb-3">Large files</h3>
+                  <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4 tracking-tight leading-tight">Stream Large Files &amp; 4K Videos Without Memory Limits</h2>
+                  <p class="text-gray-600 text-[15px] sm:text-base leading-relaxed mb-8 max-w-lg">
+                      No problem. FileLocker is designed to handle large files and folders, so you can protect videos, backups and other big files directly in your browser without first uploading them to a server.
+                  </p>
+                  <a href="/lock-file/" class="bg-brand-blue hover:bg-brand-blue-dark text-white font-bold py-3.5 px-8 rounded-full shadow-md shadow-blue-500/20 transition-transform hover:-translate-y-0.5 inline-flex items-center gap-2 text-sm">
+                      Protect a Large File <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                  </a>
+              </div>
+
+              <!-- Right Mockup: 3D Layered 4K Video Cards & Progress Modal (col-span-6 or 5) -->
+              <div class="lg:col-span-6 z-10 relative flex items-center justify-center py-6 px-4 sm:px-8">
+                  <!-- Background Tilted Video 1: 4K Mountain Landscape (Left, -rotate-12) -->
+                  <div class="absolute -left-1 sm:-left-3 md:-left-5 top-1/2 -translate-y-1/2 w-32 h-38 sm:w-36 sm:h-44 md:w-40 md:h-46 rounded-2xl overflow-hidden shadow-lg -rotate-12 border-2 border-white/95 z-0 pointer-events-none transition-transform duration-300">
+                      <img src="/images/mountain-4k.jpg" alt="4K Video Preview" class="w-full h-full object-cover" loading="lazy">
+                      <!-- 4K Badge -->
+                      <div class="absolute top-2.5 left-2.5 bg-black/75 backdrop-blur-xs text-white text-[10px] font-black tracking-wider px-2 py-0.5 rounded-md shadow-xs">
+                          4K
+                      </div>
+                  </div>
+
+                  <!-- Background Tilted Video 2: Forest Lake Landscape (Right, rotate-12) -->
+                  <div class="absolute -right-1 sm:-right-3 md:-right-5 top-1/2 -translate-y-1/2 w-32 h-38 sm:w-36 sm:h-44 md:w-40 md:h-46 rounded-2xl overflow-hidden shadow-lg rotate-12 border-2 border-white/95 z-0 pointer-events-none transition-transform duration-300">
+                      <img src="/images/forest-lake.jpg" alt="Video Preview" class="w-full h-full object-cover" loading="lazy">
+                      <!-- Center Circular Play Button -->
+                      <div class="absolute inset-0 flex items-center justify-center">
+                          <div class="w-9 h-9 rounded-full bg-white shadow-lg flex items-center justify-center text-brand-blue pl-0.5">
+                              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                          </div>
+                      </div>
+                  </div>
+
+                  <!-- Central Elevated White Progress Card (Foreground) -->
+                  <div class="relative z-10 bg-white rounded-3xl p-6 sm:p-7 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.08),0_2px_8px_rgba(0,0,0,0.02)] border border-gray-100/90 w-full max-w-[420px]">
+                      <!-- Header Row: Icon + File Name + Processing Pill -->
+                      <div class="flex items-center justify-between gap-3 mb-5">
+                          <div class="flex items-center gap-3.5 min-w-0">
+                              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#7C3AED] via-[#6366F1] to-[#4F46E5] text-white flex items-center justify-center shadow-md shadow-indigo-500/25 flex-shrink-0">
+                                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                  </svg>
+                              </div>
+                              <div class="text-left min-w-0">
+                                  <h4 class="font-bold text-gray-900 text-sm sm:text-base leading-snug truncate">vacation-video.mp4</h4>
+                                  <p class="text-xs text-gray-400 font-medium mt-0.5">1.82 GB</p>
+                              </div>
+                          </div>
+                          <!-- Processing Pill -->
+                          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-brand-blue text-xs font-semibold border border-blue-100/80 flex-shrink-0 shadow-xs">
+                              <svg class="w-3.5 h-3.5 animate-spin text-brand-blue" fill="none" viewBox="0 0 24 24">
+                                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                              </svg>
+                              <span>Processing...</span>
+                          </div>
+                      </div>
+                      
+                      <!-- Progress Bar -->
+                      <div class="relative w-full h-2 bg-gray-100 rounded-full mb-4 overflow-hidden">
+                          <div class="absolute top-0 left-0 h-full bg-brand-blue rounded-full w-[78%]"></div>
+                      </div>
+                      
+                      <!-- Bottom Stats Row -->
+                      <div class="flex justify-between items-center text-xs pt-0.5">
+                          <div class="text-brand-blue font-medium text-xs truncate mr-2">
+                              Processing locally in your browser...
+                          </div>
+                          <div class="text-gray-500 font-medium whitespace-nowrap">78% &bull; 00:42 remaining</div>
+                      </div>
+                  </div>
+              </div>
+              
+              <!-- Subtle Background Light Diffuser -->
+              <div class="absolute top-0 right-0 w-[400px] h-[400px] bg-white/40 blur-[100px] rounded-full pointer-events-none"></div>
+          </div>
+      </div>
+  </section>
+
+  <!-- POPULAR GUIDES -->
+  <section class="w-full bg-white py-24 border-t border-gray-100">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+              <div>
+                  <h3 class="text-brand-blue font-bold text-xs tracking-wider uppercase mb-3">Popular guides</h3>
+                  <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-2 tracking-tight">Step-by-Step File & Folder Protection Guides</h2>
+                  <p class="text-gray-500 text-lg">Detailed step-by-step guides for locking specific file types and directories.</p>
+              </div>
+              <a href="/guides/" class="text-brand-blue font-bold hover:underline flex items-center gap-1 pb-1">
+                  Browse all guides <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <!-- Guide 1: Master Pillar -->
+              <a href="/guides/how-to-password-protect-files/" class="bg-white border border-gray-100 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-xl hover:border-blue-100 transition-all group flex flex-col h-full ring-1 ring-blue-100">
+                  <div class="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center mb-6">
+                      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                  </div>
+                  <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-blue-50 text-brand-blue text-[10px] font-bold uppercase tracking-wider mb-2 w-fit">Master Pillar</div>
+                  <h4 class="font-bold text-gray-900 text-lg mb-2 group-hover:text-brand-blue transition-colors">How to Password Protect Any File</h4>
+                  <p class="text-gray-500 text-sm mb-6 flex-grow">The ultimate tutorial for locking any file format or folder.</p>
+                  <div class="text-brand-blue font-bold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      Read guide <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                  </div>
+              </a>
+              <!-- Guide 2: Folder Guide -->
+              <a href="/guides/how-to-password-protect-a-folder/" class="bg-white border border-gray-100 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-xl hover:border-teal-100 transition-all group flex flex-col h-full ring-1 ring-teal-100">
+                  <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-6">
+                      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                  </div>
+                  <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 text-[10px] font-bold uppercase tracking-wider mb-2 w-fit">Folder Master</div>
+                  <h4 class="font-bold text-gray-900 text-lg mb-2 group-hover:text-teal-600 transition-colors">How to Password Protect a Folder</h4>
+                  <p class="text-gray-500 text-sm mb-6 flex-grow">Lock folders in Windows 11, Mac, and online with AES-GCM.</p>
+                  <div class="text-teal-600 font-bold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      Read guide <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                  </div>
+              </a>
+              <!-- Guide 3: Google Drive & Cloud -->
+              <a href="/guides/password-protect-google-drive-files/" class="bg-white border border-gray-100 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-xl hover:border-blue-100 transition-all group flex flex-col h-full">
+                  <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-6">
+                      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                  </div>
+                  <h4 class="font-bold text-gray-900 text-lg mb-2 group-hover:text-brand-blue transition-colors">Protect Google Drive Files</h4>
+                  <p class="text-gray-500 text-sm mb-6 flex-grow">Encrypt files before uploading to Drive, Dropbox, or OneDrive.</p>
+                  <div class="text-brand-blue font-bold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      Read guide <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                  </div>
+              </a>
+              <!-- Guide 4: Secure File Sharing -->
+              <a href="/guides/secure-file-sharing/" class="bg-white border border-gray-100 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-xl hover:border-emerald-100 transition-all group flex flex-col h-full">
+                  <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-6">
+                      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                  </div>
+                  <h4 class="font-bold text-gray-900 text-lg mb-2 group-hover:text-emerald-600 transition-colors">Secure File Sharing &amp; Email</h4>
+                  <p class="text-gray-500 text-sm mb-6 flex-grow">Send encrypted attachments with out-of-band passwords.</p>
+                  <div class="text-emerald-600 font-bold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      Read guide <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                  </div>
+              </a>
+              <!-- Guide 5: Word Document -->
+              <a href="/guides/password-protect-word-document/" class="bg-white border border-gray-100 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-xl hover:border-blue-100 transition-all group flex flex-col h-full">
+                  <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
+                      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zm6 1.5V9h4.5L13 4.5z"/></svg>
+                  </div>
+                  <h4 class="font-bold text-gray-900 text-lg mb-2 group-hover:text-brand-blue transition-colors">Protect a Word Document</h4>
+                  <p class="text-gray-500 text-sm mb-6 flex-grow">Encrypt .docx files in-browser without Microsoft 365.</p>
+                  <div class="text-brand-blue font-bold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      Read guide <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                  </div>
+              </a>
+              <!-- Guide 6: Excel Spreadsheet -->
+              <a href="/guides/password-protect-excel/" class="bg-white border border-gray-100 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-xl hover:border-blue-100 transition-all group flex flex-col h-full">
+                  <div class="w-12 h-12 rounded-xl bg-green-50 text-green-600 flex items-center justify-center mb-6">
+                      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  </div>
+                  <h4 class="font-bold text-gray-900 text-lg mb-2 group-hover:text-brand-blue transition-colors">How to Password Protect Excel</h4>
+                  <p class="text-gray-500 text-sm mb-6 flex-grow">Lock XLSX spreadsheets and workbook data securely.</p>
+                  <div class="text-brand-blue font-bold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      Read guide <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                  </div>
+              </a>
+              <!-- Guide 7: PDF Document -->
+              <a href="/guides/password-protect-pdf/" class="bg-white border border-gray-100 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-xl hover:border-blue-100 transition-all group flex flex-col h-full">
+                  <div class="w-12 h-12 rounded-xl bg-red-50 text-red-500 flex items-center justify-center mb-6">
+                      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zm6 1.5V9h4.5L13 4.5z"/></svg>
+                  </div>
+                  <h4 class="font-bold text-gray-900 text-lg mb-2 group-hover:text-brand-blue transition-colors">How to Password Protect a PDF</h4>
+                  <p class="text-gray-500 text-sm mb-6 flex-grow">Keep your PDF documents safe with a password.</p>
+                  <div class="text-brand-blue font-bold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      Read guide <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                  </div>
+              </a>
+              <!-- Guide 8: ZIP File -->
+              <a href="/guides/password-protect-zip/" class="bg-white border border-gray-100 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-xl hover:border-blue-100 transition-all group flex flex-col h-full">
+                  <div class="w-12 h-12 rounded-xl bg-yellow-50 text-yellow-600 flex items-center justify-center mb-6">
+                      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+                  </div>
+                  <h4 class="font-bold text-gray-900 text-lg mb-2 group-hover:text-brand-blue transition-colors">How to Password Protect a ZIP File</h4>
+                  <p class="text-gray-500 text-sm mb-6 flex-grow">Protect ZIP archives on Windows, Mac, or online.</p>
+                  <div class="text-brand-blue font-bold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      Read guide <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                  </div>
+              </a>
+          </div>
+      </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="w-full bg-[#f8fafc] py-24 border-t border-gray-100">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-16">
+          <!-- Left: Text -->
+          <div class="lg:col-span-4">
+              <h3 class="text-brand-blue font-bold text-xs tracking-wider uppercase mb-3">FAQ</h3>
+              <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4 tracking-tight">Frequently Asked Questions About File Locker Online</h2>
+              <p class="text-gray-500 text-lg mb-10">Everything you need to know about FileLocker.</p>
+              <a href="/faq/" class="bg-white hover:bg-gray-50 text-gray-700 font-bold py-3.5 px-8 rounded-full border border-gray-200 shadow-sm transition-transform hover:-translate-y-0.5 inline-flex items-center gap-2">
+                  View all FAQs <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </a>
+          </div>
+
+          <!-- Right: Accordion -->
+          <div class="lg:col-span-8 flex flex-col">
+              <div class="border-b border-gray-200">
+                  <details class="group py-5" open>
+                      <summary class="flex items-center justify-between font-bold text-gray-900 cursor-pointer outline-none marker:hidden">
+                          <span class="text-lg">Is FileLocker free to use?</span>
+                          <span class="text-brand-blue transform transition-transform group-open:rotate-45">
+                              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                          </span>
+                      </summary>
+                      <div class="pt-4 pb-2 text-gray-600 text-[15px] leading-relaxed">
+                          Yes. FileLocker provides browser-based tools for password protecting and opening supported FileLocker files.
+                      </div>
+                  </details>
+              </div>
+              <div class="border-b border-gray-200">
+                  <details class="group py-5">
+                      <summary class="flex items-center justify-between font-bold text-gray-900 cursor-pointer outline-none marker:hidden">
+                          <span class="text-lg">Are my files uploaded to a server?</span>
+                          <span class="text-brand-blue transform transition-transform group-open:rotate-45">
+                              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                          </span>
+                      </summary>
+                      <div class="pt-4 pb-2 text-gray-600 text-[15px] leading-relaxed">
+                          No. FileLocker processes your files locally in your browser. Your selected files are not uploaded to a FileLocker server for processing.
+                      </div>
+                  </details>
+              </div>
+              <div class="border-b border-gray-200">
+                  <details class="group py-5">
+                      <summary class="flex items-center justify-between font-bold text-gray-900 cursor-pointer outline-none marker:hidden">
+                          <span class="text-lg">What types of files can I protect?</span>
+                          <span class="text-brand-blue transform transition-transform group-open:rotate-45">
+                              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                          </span>
+                      </summary>
+                      <div class="pt-4 pb-2 text-gray-600 text-[15px] leading-relaxed">
+                          You can use FileLocker with many common file types, including documents, photos, videos, archives, and other files.
+                      </div>
+                  </details>
+              </div>
+              <div class="border-b border-gray-200">
+                  <details class="group py-5">
+                      <summary class="flex items-center justify-between font-bold text-gray-900 cursor-pointer outline-none marker:hidden">
+                          <span class="text-lg">Can I protect a folder?</span>
+                          <span class="text-brand-blue transform transition-transform group-open:rotate-45">
+                              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                          </span>
+                      </summary>
+                      <div class="pt-4 pb-2 text-gray-600 text-[15px] leading-relaxed">
+                          Yes. You can select a folder and protect its contents with a single password while preserving its folder structure.
+                      </div>
+                  </details>
+              </div>
+              <div class="border-b border-gray-200">
+                  <details class="group py-5">
+                      <summary class="flex items-center justify-between font-bold text-gray-900 cursor-pointer outline-none marker:hidden">
+                          <span class="text-lg">What happens if I forget my password?</span>
+                          <span class="text-brand-blue transform transition-transform group-open:rotate-45">
+                              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                          </span>
+                      </summary>
+                      <div class="pt-4 pb-2 text-gray-600 text-[15px] leading-relaxed">
+                          FileLocker does not store your password. If you forget it, the protected file cannot be opened through FileLocker.
+                      </div>
+                  </details>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- BOTTOM CTA SECTION -->
+  <section class="w-full bg-white py-12 lg:py-16 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 rounded-2xl md:rounded-3xl py-10 sm:py-12 md:py-14 px-6 sm:px-10 text-center relative overflow-hidden border border-blue-400/20 shadow-xl shadow-blue-900/10">
+          
+          <!-- Subtle top illumination -->
+          <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/15 via-transparent to-transparent pointer-events-none"></div>
+
+          <!-- Elegant geometric hairline waves: Left -->
+          <svg class="absolute -left-4 sm:left-0 top-0 h-full w-44 sm:w-64 md:w-80 pointer-events-none opacity-20 sm:opacity-25" viewBox="0 0 320 200" fill="none">
+              <path d="M-40,190 C40,160 90,110 120,-20" stroke="white" stroke-width="1.2" />
+              <path d="M-40,210 C50,175 110,120 145,-20" stroke="white" stroke-width="1.2" />
+              <path d="M-40,230 C60,190 130,130 170,-20" stroke="white" stroke-width="1.2" />
+              <path d="M-40,250 C70,205 150,140 195,-20" stroke="white" stroke-width="1.2" />
+              <path d="M-40,270 C80,220 170,150 220,-20" stroke="white" stroke-width="1.2" />
+          </svg>
+
+          <!-- Elegant geometric hairline waves: Right -->
+          <svg class="absolute -right-4 sm:right-0 bottom-0 h-full w-44 sm:w-64 md:w-80 pointer-events-none opacity-20 sm:opacity-25 rotate-180" viewBox="0 0 320 200" fill="none">
+              <path d="M-40,190 C40,160 90,110 120,-20" stroke="white" stroke-width="1.2" />
+              <path d="M-40,210 C50,175 110,120 145,-20" stroke="white" stroke-width="1.2" />
+              <path d="M-40,230 C60,190 130,130 170,-20" stroke="white" stroke-width="1.2" />
+              <path d="M-40,250 C70,205 150,140 195,-20" stroke="white" stroke-width="1.2" />
+              <path d="M-40,270 C80,220 170,150 220,-20" stroke="white" stroke-width="1.2" />
+          </svg>
+
+          <!-- Content -->
+          <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
+              <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-3 tracking-tight">
+                  Lock Any File or Folder Online Now
+              </h2>
+              <p class="text-blue-100/90 text-sm sm:text-base mb-7 sm:mb-8 font-normal max-w-lg leading-relaxed">
+                  100% private client-side encryption. Zero server uploads, no account required, completely free.
+              </p>
+              
+              <div class="flex flex-col sm:flex-row gap-3.5 sm:gap-4 justify-center items-center w-full sm:w-auto">
+                  <a href="/lock-file/" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-blue-50 text-brand-blue font-bold text-sm px-6 sm:px-7 py-3 rounded-full shadow-md shadow-black/10 transition-all hover:scale-[1.02] active:scale-[0.98]">
+                      Protect a File
+                      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                      </svg>
+                  </a>
+                  <a href="/lock-folder/" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 hover:border-white/40 text-white font-semibold text-sm px-6 sm:px-7 py-3 rounded-full backdrop-blur-xs transition-all hover:scale-[1.02] active:scale-[0.98]">
+                      Protect a Folder
+                      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                      </svg>
+                  </a>
+              </div>
+          </div>
+      </div>
+  </section>
+
+</Layout>
