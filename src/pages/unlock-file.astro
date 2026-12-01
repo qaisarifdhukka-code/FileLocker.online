@@ -1,4 +1,4 @@
-﻿---
+---
 import Layout from '../layouts/Layout.astro';
 import UnlockApp from '../components/UnlockApp';
 
@@ -113,12 +113,26 @@ const breadcrumbSchema = {
     </div>
   </div>
 
-  <div class="w-full bg-white border-b border-gray-100 py-8 px-4 sm:px-6 flex items-center justify-center">
+  <div class="w-full bg-white border-b border-gray-100 py-8 px-4 sm:px-6 flex flex-col items-center justify-center gap-5">
     <div class="w-full max-w-2xl mx-auto bg-white rounded-[2rem] border border-gray-100 shadow-[0_8px_40px_rgba(0,0,0,0.07)] overflow-hidden">
       <UnlockApp client:load hideHeader={true} />
       <div class="text-center py-3.5 bg-gray-50 border-t border-gray-100 text-[12px] text-gray-400 font-medium flex items-center justify-center gap-1.5">
         <svg class="w-3.5 h-3.5 text-brand-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
         Your files are processed locally. Nothing is uploaded.
+      </div>
+    </div>
+
+    <!-- Intent Mismatch Recovery Strip -->
+    <div class="w-full max-w-2xl mx-auto bg-slate-50/90 border border-slate-200/80 rounded-2xl p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="text-left">
+        <p class="text-xs font-bold text-slate-900">Need to lock a file instead, or don't have a <code class="text-brand-blue">.vault</code> file?</p>
+        <p class="text-[11px] text-slate-500 mt-0.5">This page unlocks FileLocker <code class="font-mono">.vault</code> containers. Protect any file or folder in seconds:</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <a href="/lock-file/" class="px-3 py-1.5 rounded-full bg-brand-blue hover:bg-brand-blue-dark text-white text-xs font-semibold transition-colors shadow-sm">Lock a File</a>
+        <a href="/lock-folder/" class="px-3 py-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold transition-colors">Lock a Folder</a>
+        <a href="/password-protect-pdf/" class="px-3 py-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium transition-colors">PDF</a>
+        <a href="/password-protect-zip/" class="px-3 py-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium transition-colors">ZIP</a>
       </div>
     </div>
   </div>
@@ -156,9 +170,11 @@ const breadcrumbSchema = {
       </div>
 
       <div class="content-card animate-fade-in-up animate-delay-1">
-        <h2 class="section-heading">What is a .vault File?</h2>
+        <h2 class="section-heading">What is a .vault File (And Which Files Can Be Unlocked)?</h2>
         <div class="prose max-w-none">
-          <p>A <code>.vault</code> file is a file that has been encrypted by FileLocker. It contains the original file's encrypted contents along with cryptographic metadata — such as a salt and nonce — needed to safely decrypt it. When you unlock a <code>.vault</code> file that contains a folder, FileLocker also restores the original folder structure exactly as it was when protected.</p>
+          <p>A <code>.vault</code> file is an encrypted container created by FileLocker using Argon2id key derivation and AES-256-GCM cryptography. It holds the original file or folder contents along with non-secret cryptographic metadata (salt and nonce) needed to safely decrypt it once you enter the right passphrase.</p>
+          <p><strong>Important scope note:</strong> Because FileLocker uses strong authenticated encryption and never stores keys or backdoors, this tool <strong>only decrypts FileLocker <code>.vault</code> files when you know the original password</strong>. It cannot crack forgotten passwords or unlock third-party encrypted <code>.pdf</code>, <code>.zip</code>, <code>.rar</code>, or <code>.docx</code> files.</p>
+          <p>If you want to password-protect a document or archive yourself without uploading it to a server, head to <a href="/lock-file/">Lock a File</a>, <a href="/lock-folder/">Lock a Folder</a>, or <a href="/password-protect-pdf/">Password Protect PDF</a>.</p>
         </div>
       </div>
 

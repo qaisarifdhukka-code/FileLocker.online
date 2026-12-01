@@ -1,7 +1,7 @@
-﻿
-import { useState } from 'react';
+
+import { useState, type DragEvent } from 'react';
 import { argon2id } from 'hash-wasm';
-import { LockOpen, File as FileIcon, Loader2, CheckCircle2, AlertCircle, Eye, EyeOff, RotateCcw, ShieldAlert, XCircle } from 'lucide-react';
+import { LockOpen, File as FileIcon, Loader2, CheckCircle2, AlertCircle, Eye, EyeOff, RotateCcw, ShieldAlert, XCircle, Lock, ArrowRight } from 'lucide-react';
 import { BlobReader } from '../tools/file-locker/vault/SequentialReader';
 import { FolderUntar } from '../tools/file-locker/vault/FolderUntar';
 
@@ -35,8 +35,29 @@ export default function UnlockApp({ hideHeader = false }: { hideHeader?: boolean
   const [status, setStatus] = useState('IDLE'); // IDLE, DECRYPTING, DONE, ERROR
   const [isDeriving, setIsDeriving] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [nonVaultExt, setNonVaultExt] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [progress, setProgress] = useState(0);
+
+  const getLockToolSuggestion = (ext: string | null) => {
+    switch (ext) {
+      case 'pdf':
+        return { href: '/password-protect-pdf/', label: 'Password Protect PDF' };
+      case 'xlsx':
+      case 'xls':
+      case 'csv':
+        return { href: '/password-protect-excel/', label: 'Password Protect Excel' };
+      case 'docx':
+      case 'doc':
+      case 'rtf':
+        return { href: '/password-protect-word/', label: 'Password Protect Word' };
+      case 'zip':
+        return { href: '/password-protect-zip/', label: 'Password Protect ZIP' };
+      default:
+        return { href: '/lock-file/', label: 'Password Protect This File' };
+    }
+  };
 
   const selectVault = async () => {
     try {
@@ -61,13 +82,44 @@ export default function UnlockApp({ hideHeader = false }: { hideHeader?: boolean
     }
   };
 
+  const handleDragOver = (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!isDragging) setIsDragging(true);
+  };
+
+  const handleDragLeave = (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+  };
+
+  const handleDrop = (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+    const droppedFile = e.dataTransfer?.files?.[0];
+    if (droppedFile) {
+      processVaultFile(droppedFile);
+    }
+  };
+
   const processVaultFile = async (selected: File) => {
     try {
+      setNonVaultExt(null);
       const fixedBuf = await selected.slice(0, HEADER_BASE + META_LEN_SIZE).arrayBuffer();
       const fixedArr = new Uint8Array(fixedBuf);
 
-      for (let i = 0; i < 4; i++) {
-        if (fixedArr[i] !== MAGIC_EXPECTED[i]) throw new Error('Not a valid FileLocker file.');
+      const isMagicValid =
+        fixedArr.length >= HEADER_BASE + META_LEN_SIZE &&
+        MAGIC_EXPECTED.every((byte, idx) => fixedArr[idx] === byte);
+
+      if (!isMagicValid) {
+        const parts = selected.name.split('.');
+        const ext = parts.length > 1 ? parts[parts.length - 1].toLowerCase() : 'file';
+        setNonVaultExt(ext);
+        trackGA4Event('non_vault_file_selected', { file_ext: ext });
+        throw new Error('This file is not a FileLocker .vault archive.');
       }
 
       const metaLen = new DataView(fixedBuf).getUint32(HEADER_BASE, true);
@@ -312,9 +364,12 @@ export default function UnlockApp({ hideHeader = false }: { hideHeader?: boolean
     setStatus('IDLE');
     setProgress(0);
     setErrorMsg('');
+    setNonVaultExt(null);
     setFile(null);
     setMeta(null);
   };
+
+  const lockSuggestion = getLockToolSuggestion(nonVaultExt);
 
   return (
     <div className={`w-full h-full mx-auto ${hideHeader ? 'py-4' : 'py-12'} px-4 sm:px-6`}>
@@ -322,7 +377,7 @@ export default function UnlockApp({ hideHeader = false }: { hideHeader?: boolean
       {!hideHeader && (
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-3">Unlock a File</h1>
-          <p className="text-gray-500">Restore a FileLocker protected file using its password.</p>
+          <p className="text-gray-500">Restore a FileLocker protected <code className="text-brand-blue font-semibold">.vault</code> file using its password.</p>
         </div>
       )}
 
@@ -330,9 +385,18 @@ export default function UnlockApp({ hideHeader = false }: { hideHeader?: boolean
 
         {/* STEP 1: SELECT FILE & ENTER PASSWORD */}
         {status === 'IDLE' && (
-          <div className="p-8 md:p-16 text-center">
+          <div className="p-6 sm:p-8 md:p-12 text-center">
             {!file ? (
-              <div className="border-2 border-dashed border-[#d3e3fd] rounded-3xl p-12 max-w-2xl mx-auto flex flex-col items-center justify-center transition-all duration-300 hover:bg-[#f4f8fc] group bg-white">
+              <div
+                onDragOver={handleDragOver}
+                onDragLeave={handleDragLeave}
+                onDrop={handleDrop}
+                className={`border-2 border-dashed rounded-3xl p-8 sm:p-12 max-w-2xl mx-auto flex flex-col items-center justify-center transition-all duration-300 group ${
+                  isDragging
+                    ? 'border-brand-blue bg-[#eef4ff] scale-[1.01]'
+                    : 'border-[#d3e3fd] hover:bg-[#f4f8fc] bg-white'
+                }`}
+              >
                 <div className="relative w-16 h-16 mb-5">
                   <div className="absolute inset-0 bg-brand-blue opacity-10 rounded-2xl group-hover:scale-110 group-hover:opacity-20 transition-all duration-300"></div>
                   <div className="absolute inset-0 flex items-center justify-center group-hover:-translate-y-1 transition-transform duration-300">
@@ -341,13 +405,45 @@ export default function UnlockApp({ hideHeader = false }: { hideHeader?: boolean
                 </div>
 
                 <p className="text-gray-700 font-semibold text-lg mb-2">
-                  Drop your protected file here, or{' '}
-                  <button onClick={selectVault} className="text-brand-blue font-bold hover:underline focus:outline-none">browse</button>
+                  Drop your FileLocker <code className="text-brand-blue bg-blue-50 px-1.5 py-0.5 rounded text-base">.vault</code> file here, or{' '}
+                  <button onClick={selectVault} className="text-brand-blue font-bold hover:underline focus:outline-none cursor-pointer">browse</button>
                 </p>
-                <p className="text-gray-400 text-sm font-medium">Supports: .vault files</p>
+                <p className="text-gray-400 text-sm font-medium">Decrypts <code className="text-gray-500 font-semibold">.vault</code> files created with FileLocker</p>
 
-                {errorMsg && (
-                  <p className="mt-4 text-sm text-red-600 font-medium">{errorMsg}</p>
+                {nonVaultExt ? (
+                  <div className="mt-6 w-full text-left bg-amber-50/80 border border-amber-200 rounded-2xl p-5">
+                    <div className="flex items-start gap-3">
+                      <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                      <div className="flex-1">
+                        <h3 className="text-sm font-bold text-amber-950 mb-1">
+                          Not a FileLocker <code className="font-mono">.vault</code> archive
+                        </h3>
+                        <p className="text-xs text-amber-900/90 leading-relaxed mb-4">
+                          This unlock tool decrypts <strong>.vault</strong> files encrypted with FileLocker (it cannot bypass or crack third-party PDF, ZIP, or Office passwords). Want to password-protect a file instead?
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          <a
+                            href={lockSuggestion.href}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-blue hover:bg-brand-blue-dark text-white text-xs font-bold transition-colors shadow-sm"
+                          >
+                            <Lock className="w-3.5 h-3.5" />
+                            <span>{lockSuggestion.label}</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </a>
+                          <a
+                            href="/lock-folder/"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-gray-50 text-gray-800 border border-gray-200 text-xs font-semibold transition-colors"
+                          >
+                            <span>Lock a Folder</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  errorMsg && (
+                    <p className="mt-4 text-sm text-red-600 font-medium">{errorMsg}</p>
+                  )
                 )}
               </div>
             ) : (
