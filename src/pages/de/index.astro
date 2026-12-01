@@ -1,0 +1,125 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProvisioningApp from '../../components/ProvisioningApp';
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "de",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Werden meine Dateien zum Verschlüsseln auf einen Server hochgeladen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Die gesamte Verschlüsselung (Argon2id mit 64 MB Arbeitsspeicher + AES-256-GCM über die Web Crypto API) läuft ausschließlich lokal in Ihrem Browser. Kein einziges Byte verlässt Ihr Gerät."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ist FileLocker kostenlos und ohne Registrierung nutzbar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. FileLocker ist vollständig kostenlos, benötigt kein Benutzerkonto und speichert keine E-Mail-Adressen oder Passwörter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie entschlüsselt der Empfänger eine .vault-Datei?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Der Empfänger öffnet filelocker.online/unlock-file/ im Browser, wählt die .vault-Datei aus und gibt das Passwort ein. Die Originaldatei oder der komplette Ordner wird lokal wiederhergestellt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was passiert, wenn ich das Passwort vergesse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Da FileLocker nach dem Zero-Knowledge-Prinzip arbeitet, gibt es keinen Master-Key und keine Passwortwiederherstellung. Ohne das exakte Passwort lassen sich die Daten nicht wiederherstellen."
+      }
+    }
+  ]
+};
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "FileLocker Deutsch — Dateien & Ordner verschlüsseln",
+  "url": "https://filelocker.online/de/",
+  "inLanguage": "de",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Alle modernen Browser (Chrome, Edge, Firefox, Safari)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Kostenlose Browser-App zum lokalen Verschlüsseln von Dateien und Ordnern mit AES-256-GCM und Argon2id. Kein Upload, keine Installation."
+};
+---
+
+<Layout
+  lang="de"
+  title="Dateien verschlüsseln online kostenlos (AES-256) | FileLocker"
+  description="Dateien und ganze Ordner direkt im Browser verschlüsseln und mit Passwort schützen. 100 % lokal mit AES-256-GCM & Argon2id — ohne Server-Upload."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(webAppSchema)} />
+
+  <!-- HERO SECTION -->
+  <section class="w-full relative overflow-hidden bg-white pt-16 pb-24 lg:pt-24 lg:pb-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="flex flex-col items-start text-left z-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-semibold text-brand-blue mb-6 shadow-xs">
+          <span class="bg-blue-600 text-white px-2 py-0.5 rounded-md font-bold text-[10px] uppercase tracking-wide">Kostenlos</span>
+          <span>100 % im Browser · DSGVO-freundlich ohne Server-Upload</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-6 tracking-tight">
+          Dateien &amp; Ordner sicher <span class="text-brand-blue">verschlüsseln</span>.
+        </h1>
+
+        <p class="text-lg text-gray-600 leading-relaxed mb-8 max-w-lg">
+          Schützen Sie PDFs, Excel-Tabellen, Word-Dokumente oder ganze Ordner direkt im Browser mit einem Passwort. Die Berechnung erfolgt lokal via Argon2id und AES-256-GCM — es werden keinerlei Daten ins Internet übertragen.
+        </p>
+
+        <div class="flex flex-wrap gap-3">
+          <a href="/de/lock-file/" class="inline-flex items-center gap-2 bg-brand-blue hover:bg-brand-blue-dark text-white font-bold px-6 py-3.5 rounded-full shadow-lg shadow-blue-500/25 transition-all">
+            Datei schützen →
+          </a>
+          <a href="/de/lock-folder/" class="inline-flex items-center gap-2 bg-gray-50 hover:bg-gray-100 border border-gray-300 text-gray-700 font-bold px-6 py-3.5 rounded-full transition-all">
+            Ordner schützen
+          </a>
+          <a href="/de/password-protect-pdf/" class="inline-flex items-center gap-2 bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 font-bold px-5 py-3.5 rounded-full transition-all">
+            PDF verschlüsseln
+          </a>
+        </div>
+      </div>
+
+      <div class="w-full max-w-xl mx-auto bg-white rounded-[2rem] border border-gray-200 shadow-[0_12px_45px_rgba(0,0,0,0.08)] overflow-hidden">
+        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-4 text-white flex items-center justify-between">
+          <span class="font-bold text-sm">Datei oder Ordner lokal verschlüsseln</span>
+          <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full font-medium">AES-256-GCM</span>
+        </div>
+        <div class="p-6">
+          <ProvisioningApp client:load initialMode="both" hideHeader={true} />
+        </div>
+        <div class="text-center py-3 bg-gray-50 border-t border-gray-100 text-[12px] text-gray-500 font-medium">
+          Lokale Verarbeitung im Browser-RAM. Kein Upload auf fremde Server.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNICAL DETAILS -->
+  <section class="w-full bg-[#f8fafc] py-16 px-6 border-t border-gray-100">
+    <div class="max-w-5xl mx-auto space-y-8">
+      <div class="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">Warum klassische Online-Tools ein Risiko sind</h2>
+        <p class="text-gray-600 leading-relaxed mb-4">
+          Bei gewöhnlichen Web-Diensten müssen Sie vertrauliche Steuerunterlagen, Verträge oder Personaldaten zuerst auf einen Cloud-Server hochladen. Dort verlieren Sie die Kontrolle über Speicherfristen und Zugriffe. FileLocker kehrt dieses Modell um: Der gesamte kryptografische Prozess läuft über WebAssembly (Argon2id, 64 MB RAM) und die native Web Crypto API Ihres Browsers.
+        </p>
+        <p class="text-gray-600 leading-relaxed">
+          Das Ergebnis ist eine signierte <code>.vault</code>-Containerdatei. Sie können diese Datei bedenkenlos über Google Drive, OneDrive, E-Mail oder einen USB-Stick teilen — ohne Passwort ist selbst der ursprüngliche Dateiname verschlüsselt und unlesbar.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

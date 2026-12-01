@@ -1,0 +1,64 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProvisioningApp from '../../components/ProvisioningApp';
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "FileLocker Deutsch — Ordner mit Passwort schützen",
+  "url": "https://filelocker.online/de/lock-folder/",
+  "inLanguage": "de",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Chrome, Edge, Opera, Brave (File System Access API)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Ganze Windows- oder Mac-Ordner direkt im Browser in ein verschlüsseltes .vault-Archiv packen — ohne 7-Zip oder Software-Installation."
+};
+---
+
+<Layout
+  lang="de"
+  title="Ordner mit Passwort schützen (Windows & Mac, Ohne Tool) | FileLocker"
+  description="Windows bietet keinen integrierten Ordnerschutz per Passwort. Verschlüsseln Sie ganze Verzeichnisse kostenlos im Browser mit AES-256 — ohne Upload."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(webAppSchema)} />
+
+  <div class="guide-hero" style="padding-bottom:2rem;">
+    <div class="hero-shape hero-shape-1"></div>
+    <div class="hero-shape hero-shape-2"></div>
+    <div class="hero-inner" style="text-align:center; max-width:42rem;">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-5">
+        Komplette Ordner · Ohne Software · 100 % Lokal
+      </span>
+      <h1>Ordner mit Passwort schützen</h1>
+      <p class="hero-subtitle" style="margin:0 auto;">
+        Windows 10 und Windows 11 erlauben es nicht, normale Ordner per Rechtsklick mit einem Passwort zu sperren. FileLocker packt Ihren gesamten Ordner inklusive Unterverzeichnissen lokal in einen sicheren <code>.vault</code>-Container.
+      </p>
+    </div>
+  </div>
+
+  <div class="w-full bg-white border-b border-gray-100 py-8 px-4 sm:px-6 flex items-center justify-center">
+    <div class="w-full max-w-2xl mx-auto bg-white rounded-[2rem] border border-gray-100 shadow-[0_8px_40px_rgba(0,0,0,0.07)] overflow-hidden">
+      <ProvisioningApp client:load initialMode="folder" hideHeader={true} />
+      <div class="text-center py-3.5 bg-gray-50 border-t border-gray-100 text-[12px] text-gray-500 font-medium">
+        Ihre Ordnerstruktur wird lokal verarbeitet. Keine Daten werden hochgeladen.
+      </div>
+    </div>
+  </div>
+
+  <section class="w-full bg-[#f8fafc] py-14 px-6">
+    <div class="max-w-4xl mx-auto space-y-6">
+      <div class="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">Warum Windows-Ordner kein natives Passwort haben (und wie .vault hilft)</h2>
+        <p class="text-gray-700 leading-relaxed mb-4">
+          Weder Windows 11 Home noch Windows 10 bieten ein separates Ordner-Passwort. Die eingebaute NTFS-Verschlüsselung (EFS) ist lediglich an das Windows-Benutzerkonto gekoppelt — beim Kopieren auf einen USB-Stick oder in die Cloud geht dieser Schutz verloren.
+        </p>
+        <p class="text-gray-700 leading-relaxed mb-4">
+          FileLocker liest den ausgewählten Ordner über den Browser direkt auf Ihrem PC ein, bündelt alle Unterordner per Streaming-TAR und verschlüsselt den Datenstrom mit <strong>AES-256-GCM</strong>. Beim späteren Entsperren über <a href="/unlock-file/" class="text-brand-blue font-semibold hover:underline">filelocker.online/unlock-file/</a> wird die exakte Ordnerstruktur wiederhergestellt.
+        </p>
+        <p class="text-xs text-gray-500 bg-gray-50 p-4 rounded-xl border border-gray-100">
+          <strong>Ehrlicher Hinweis:</strong> FileLocker sperrt den Originalordner nicht direkt auf der Festplatte. Nach dem Erstellen der verschlüsselten <code>.vault</code>-Datei sollten Sie den ungeschützten Quellordner bei Bedarf manuell löschen.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,59 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import UnlockApp from '../../components/UnlockApp';
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "FileLocker en Español — Abrir Archivo Protegido",
+  "url": "https://filelocker.online/es/unlock-file/",
+  "inLanguage": "es",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Todos los navegadores modernos",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Abre y descifra archivos .vault protegidos con FileLocker directamente en tu navegador, sin subir archivos ni instalar programas."
+};
+---
+
+<Layout
+  lang="es"
+  title="Abrir y Descifrar Archivos Protegidos .vault Online | FileLocker"
+  description="Desbloquea y descifra archivos .vault protegidos con contraseña directamente en tu navegador. 100% privado, sin subidas a servidores."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(webAppSchema)} />
+
+  <div class="guide-hero" style="padding-bottom:2rem;">
+    <div class="hero-shape hero-shape-1"></div>
+    <div class="hero-shape hero-shape-2"></div>
+    <div class="hero-inner" style="text-align:center; max-width:42rem;">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-brand-blue text-xs font-bold uppercase tracking-wider mb-5">
+        Descifrado Local · Cero Subidas · Gratis
+      </span>
+      <h1>Abrir Archivo Protegido (.vault)</h1>
+      <p class="hero-subtitle" style="margin:0 auto;">
+        Selecciona un archivo <code>.vault</code> creado con FileLocker e introduce su contraseña para restaurar el archivo o la carpeta original en tu dispositivo.
+      </p>
+    </div>
+  </div>
+
+  <div class="w-full bg-white border-b border-gray-100 py-8 px-4 sm:px-6 flex flex-col items-center justify-center gap-5">
+    <div class="w-full max-w-2xl mx-auto bg-white rounded-[2rem] border border-gray-100 shadow-[0_8px_40px_rgba(0,0,0,0.07)] overflow-hidden">
+      <UnlockApp client:load hideHeader={true} />
+      <div class="text-center py-3.5 bg-gray-50 border-t border-gray-100 text-[12px] text-gray-500 font-medium">
+        El descifrado ocurre localmente en tu navegador. Nada se envía a servidores.
+      </div>
+    </div>
+
+    <div class="w-full max-w-2xl mx-auto bg-slate-50/90 border border-slate-200/80 rounded-2xl p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="text-left">
+        <p class="text-xs font-bold text-slate-900">¿Buscas proteger un archivo en lugar de abrir un <code>.vault</code>?</p>
+        <p class="text-[11px] text-slate-500 mt-0.5">Esta herramienta solo abre archivos <code>.vault</code> de FileLocker con su contraseña original.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <a href="/es/lock-file/" class="px-3 py-1.5 rounded-full bg-brand-blue hover:bg-brand-blue-dark text-white text-xs font-semibold transition-colors">Proteger Archivo</a>
+        <a href="/es/lock-folder/" class="px-3 py-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold transition-colors">Proteger Carpeta</a>
+        <a href="/es/password-protect-pdf/" class="px-3 py-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium transition-colors">PDF</a>
+      </div>
+    </div>
+  </div>
+</Layout>

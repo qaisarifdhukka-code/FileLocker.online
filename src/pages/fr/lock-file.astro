@@ -1,0 +1,56 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProvisioningApp from '../../components/ProvisioningApp';
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "FileLocker en Français — Protéger un Fichier par Mot de Passe",
+  "url": "https://filelocker.online/fr/lock-file/",
+  "inLanguage": "fr",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Tous les navigateurs modernes",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Protégez n'importe quel fichier par mot de passe directement dans votre navigateur avec AES-256-GCM, sans envoi vers un serveur."
+};
+---
+
+<Layout
+  lang="fr"
+  title="Protéger un fichier par mot de passe en ligne | FileLocker"
+  description="Ajoutez un mot de passe fort (AES-256-GCM + Argon2id) à n'importe quel fichier dans votre navigateur, gratuitement et sans transfert sur un serveur."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(webAppSchema)} />
+
+  <div class="guide-hero" style="padding-bottom:2rem;">
+    <div class="hero-shape hero-shape-1"></div>
+    <div class="hero-shape hero-shape-2"></div>
+    <div class="hero-inner" style="text-align:center; max-width:42rem;">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-brand-blue text-xs font-bold uppercase tracking-wider mb-5">
+        Gratuit · Zéro envoi · Sans compte
+      </span>
+      <h1>Protéger un Fichier par Mot de Passe</h1>
+      <p class="hero-subtitle" style="margin:0 auto;">
+        Chiffrez un document, une photo, une archive ou un tableur directement sur votre appareil pour créer un conteneur sécurisé <code>.vault</code>.
+      </p>
+    </div>
+  </div>
+
+  <div class="w-full bg-white border-b border-gray-100 py-8 px-4 sm:px-6 flex items-center justify-center">
+    <div class="w-full max-w-2xl mx-auto bg-white rounded-[2rem] border border-gray-100 shadow-[0_8px_40px_rgba(0,0,0,0.07)] overflow-hidden">
+      <ProvisioningApp client:load initialMode="file" hideHeader={true} />
+      <div class="text-center py-3.5 bg-gray-50 border-t border-gray-100 text-[12px] text-gray-500 font-medium">
+        Vos fichiers restent à 100 % sur votre ordinateur ou smartphone.
+      </div>
+    </div>
+  </div>
+
+  <section class="w-full bg-[#f8fafc] py-14 px-6">
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl border border-gray-200 p-8 shadow-sm space-y-5">
+      <h2 class="text-2xl font-bold text-gray-900">Comment fonctionne le chiffrement local d'un fichier</h2>
+      <p class="text-gray-700 leading-relaxed">
+        Votre mot de passe sert uniquement à dériver une clé de 256 bits dans la mémoire vive de votre navigateur via <strong>Argon2id (64 Mo de RAM)</strong>, puis le contenu et le nom d'origine du fichier sont chiffrés avec <strong>AES-256-GCM</strong>. Pour déchiffrer la copie plus tard, ouvrez simplement <a href="/unlock-file/" class="text-brand-blue font-semibold hover:underline">filelocker.online/unlock-file/</a>.
+      </p>
+    </div>
+  </section>
+</Layout>

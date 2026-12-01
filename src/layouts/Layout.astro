@@ -4,40 +4,40 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  lang?: string;
 }
 
 const { 
   title, 
-  description = "Protect files and folders with a password directly in your browser. No account required and no file upload to a server." 
+  description = "Protect files and folders with a password directly in your browser. No account required and no file upload to a server.",
+  lang = "en"
 } = Astro.props;
 
 const canonicalPath = Astro.url.pathname === '/' ? '/' : `${Astro.url.pathname.replace(/\/+$/, '')}/`;
 const canonicalURL = new URL(canonicalPath, 'https://filelocker.online').toString();
 
-// Dynamic hreflang alternates - only output for translated URLs with reciprocal mirrors
-let alternates: { lang: string; href: string }[] = [];
+// Dynamic hreflang alternates - strict reciprocal mapping across localized routes
+const i18nGroups: Record<string, string[]> = {
+  '/': ['en', 'es', 'pt', 'de', 'fr'],
+  '/lock-file/': ['en', 'es', 'pt', 'de', 'fr'],
+  '/lock-folder/': ['en', 'es', 'pt', 'de', 'fr'],
+  '/password-protect-pdf/': ['en', 'es', 'pt', 'de', 'fr'],
+  '/unlock-file/': ['en', 'es'],
+};
 
-if (canonicalPath === '/' || canonicalPath === '/es/' || canonicalPath === '/pt/') {
-  alternates = [
-    { lang: 'x-default', href: 'https://filelocker.online/' },
-    { lang: 'en', href: 'https://filelocker.online/' },
-    { lang: 'es', href: 'https://filelocker.online/es/' },
-    { lang: 'pt', href: 'https://filelocker.online/pt/' },
-  ];
-} else if (canonicalPath === '/lock-file/' || canonicalPath === '/es/lock-file/' || canonicalPath === '/pt/lock-file/') {
-  alternates = [
-    { lang: 'x-default', href: 'https://filelocker.online/lock-file/' },
-    { lang: 'en', href: 'https://filelocker.online/lock-file/' },
-    { lang: 'es', href: 'https://filelocker.online/es/lock-file/' },
-    { lang: 'pt', href: 'https://filelocker.online/pt/lock-file/' },
-  ];
-} else if (canonicalPath === '/lock-folder/' || canonicalPath === '/es/lock-folder/') {
-  alternates = [
-    { lang: 'x-default', href: 'https://filelocker.online/lock-folder/' },
-    { lang: 'en', href: 'https://filelocker.online/lock-folder/' },
-    { lang: 'es', href: 'https://filelocker.online/es/lock-folder/' },
-  ];
-}
+const basePath = canonicalPath.replace(/^\/(es|pt|de|fr)(?=\/|$)/, '') || '/';
+const supportedLangs = i18nGroups[basePath] || [];
+const pathLang = canonicalPath.match(/^\/(es|pt|de|fr)(?=\/|$)/)?.[1] || 'en';
+
+const alternates: { lang: string; href: string }[] = supportedLangs.includes(pathLang)
+  ? [
+      { lang: 'x-default', href: `https://filelocker.online${basePath}` },
+      ...supportedLangs.map((code) => ({
+        lang: code,
+        href: code === 'en' ? `https://filelocker.online${basePath}` : `https://filelocker.online/${code}${basePath}`,
+      })),
+    ]
+  : [];
 
 const pageSchema = {
   "@context": "https://schema.org",
@@ -71,7 +71,7 @@ const siteSchema = {
 };
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -189,6 +189,7 @@ const siteSchema = {
                                     <a href="/password-protect-word/" class="px-2 py-1 rounded-md text-slate-700 hover:text-brand-blue hover:bg-blue-50/70 font-medium transition-colors">🔒 Lock Word</a>
                                     <a href="/password-protect-excel/" class="px-2 py-1 rounded-md text-slate-700 hover:text-brand-blue hover:bg-blue-50/70 font-medium transition-colors">🔒 Lock Excel</a>
                                     <a href="/password-protect-zip/" class="px-2 py-1 rounded-md text-slate-700 hover:text-brand-blue hover:bg-blue-50/70 font-medium transition-colors">🔒 Lock ZIP</a>
+                                    <a href="/password-protect-photos/" class="col-span-2 px-2 py-1 rounded-md text-slate-700 hover:text-brand-blue hover:bg-blue-50/70 font-medium transition-colors">🔒 Lock Photos &amp; Albums</a>
                                 </div>
                             </div>
                         </div>
@@ -527,8 +528,9 @@ const siteSchema = {
                             </a>
                         </li>
                         <li>
-                            <a href="/guides/password-protect-photos/" class="text-slate-600 hover:text-brand-blue transition-colors flex items-center gap-1 group">
-                                <span class="group-hover:translate-x-0.5 transition-transform">Protect Photos & Images</span>
+                            <a href="/password-protect-photos/" class="text-slate-700 font-medium hover:text-brand-blue transition-colors flex items-center gap-1.5 group">
+                                <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+                                <span class="group-hover:translate-x-0.5 transition-transform">Password Protect Photos</span>
                             </a>
                         </li>
                         <li>
@@ -549,8 +551,16 @@ const siteSchema = {
 
             <!-- Bottom Sub-Footer Bar -->
             <div class="border-t border-slate-200/80 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-3">
                     <p>&copy; {new Date().getFullYear()} FileLocker. 100% Client-Side Encryption.</p>
+                    <span class="text-slate-300">|</span>
+                    <div class="flex items-center gap-2 font-medium">
+                        <a href="/" class="hover:text-brand-blue transition-colors">EN</a>
+                        <a href="/es/" class="hover:text-brand-blue transition-colors">ES</a>
+                        <a href="/pt/" class="hover:text-brand-blue transition-colors">PT</a>
+                        <a href="/de/" class="hover:text-brand-blue transition-colors">DE</a>
+                        <a href="/fr/" class="hover:text-brand-blue transition-colors">FR</a>
+                    </div>
                 </div>
                 
                 <!-- Secondary / Legal Navigation Links -->

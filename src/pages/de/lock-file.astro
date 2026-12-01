@@ -1,0 +1,60 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProvisioningApp from '../../components/ProvisioningApp';
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "FileLocker Deutsch — Datei mit Passwort schützen",
+  "url": "https://filelocker.online/de/lock-file/",
+  "inLanguage": "de",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Alle modernen Browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Einzelne Dateien direkt im Browser mit einem Passwort und AES-256-GCM verschlüsseln — kostenlos und ohne Upload."
+};
+---
+
+<Layout
+  lang="de"
+  title="Datei mit Passwort schützen online (Ohne Software) | FileLocker"
+  description="Jede Datei kostenlos und ohne Installation im Browser mit Passwort schützen. Sichere AES-256-GCM Verschlüsselung lokal auf Ihrem Gerät."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(webAppSchema)} />
+
+  <div class="guide-hero" style="padding-bottom:2rem;">
+    <div class="hero-shape hero-shape-1"></div>
+    <div class="hero-shape hero-shape-2"></div>
+    <div class="hero-inner" style="text-align:center; max-width:42rem;">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-brand-blue text-xs font-bold uppercase tracking-wider mb-5">
+        Kostenlos · Kein Upload · Kein Konto
+      </span>
+      <h1>Datei mit Passwort schützen</h1>
+      <p class="hero-subtitle" style="margin:0 auto;">
+        Wählen Sie ein Dokument, eine Excel-Datei, ein Bild oder ein Archiv aus und sichern Sie es direkt im Browser als verschlüsselte <code>.vault</code>-Datei.
+      </p>
+    </div>
+  </div>
+
+  <div class="w-full bg-white border-b border-gray-100 py-8 px-4 sm:px-6 flex items-center justify-center">
+    <div class="w-full max-w-2xl mx-auto bg-white rounded-[2rem] border border-gray-100 shadow-[0_8px_40px_rgba(0,0,0,0.07)] overflow-hidden">
+      <ProvisioningApp client:load initialMode="file" hideHeader={true} />
+      <div class="text-center py-3.5 bg-gray-50 border-t border-gray-100 text-[12px] text-gray-500 font-medium">
+        Ihre Datei bleibt zu 100 % auf Ihrem Gerät. Keine Serverübertragung.
+      </div>
+    </div>
+  </div>
+
+  <section class="w-full bg-[#f8fafc] py-14 px-6">
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl border border-gray-200 p-8 shadow-sm space-y-6">
+      <h2 class="text-2xl font-bold text-gray-900">So funktioniert der Passwortschutz für jede Datei</h2>
+      <p class="text-gray-700 leading-relaxed">
+        Viele Dateiformate besitzen entweder gar keinen integrierten Passwortschutz oder nutzen veraltete Verfahren. FileLocker legt stattdessen eine einheitliche <strong>AES-256-GCM</strong>-Verschlüsselung um die gesamte Rohdatei. Der Schlüssel wird über <strong>Argon2id (64 MB Speicherbedarf)</strong> aus Ihrem Passwort abgeleitet, sodass Brute-Force-Angriffe auch mit moderner Hardware extrem erschwert werden.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="/de/lock-folder/" class="px-4 py-2 rounded-full bg-blue-50 text-brand-blue font-semibold text-sm hover:bg-blue-100 transition-colors">Stattdessen ganzen Ordner schützen →</a>
+        <a href="/unlock-file/" class="px-4 py-2 rounded-full bg-gray-100 text-gray-800 font-semibold text-sm hover:bg-gray-200 transition-colors">Geschützte .vault-Datei öffnen →</a>
+      </div>
+    </div>
+  </section>
+</Layout>

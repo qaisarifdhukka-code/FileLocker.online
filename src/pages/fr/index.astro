@@ -1,0 +1,111 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProvisioningApp from '../../components/ProvisioningApp';
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Mes fichiers sont-ils envoyés sur un serveur lors du chiffrement ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Le chiffrement (Argon2id avec 64 Mo de RAM + AES-256-GCM via la Web Crypto API) s'exécute intégralement dans votre navigateur. Aucun octet ne quitte votre appareil."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "FileLocker est-il gratuit et sans inscription ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. L'outil est 100 % gratuit, sans création de compte, sans e-mail requis et sans installation de logiciel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment ouvrir un fichier .vault protégé ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ouvrez filelocker.online/unlock-file/ dans un navigateur moderne, sélectionnez le fichier .vault et saisissez le mot de passe pour restaurer vos données localement."
+      }
+    }
+  ]
+};
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "FileLocker en Français — Chiffrer Fichiers & Dossiers",
+  "url": "https://filelocker.online/fr/",
+  "inLanguage": "fr",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Tous les navigateurs modernes (Chrome, Edge, Firefox, Safari)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Outil gratuit en ligne pour protéger des fichiers et dossiers par mot de passe localement dans le navigateur avec AES-256-GCM."
+};
+---
+
+<Layout
+  lang="fr"
+  title="Chiffrer un fichier en ligne gratuit (AES-256) | FileLocker"
+  description="Protégez vos fichiers et dossiers par mot de passe directement dans votre navigateur. Chiffrement AES-256-GCM local sans envoi vers le cloud."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(webAppSchema)} />
+
+  <!-- HERO SECTION -->
+  <section class="w-full relative overflow-hidden bg-white pt-16 pb-24 lg:pt-24 lg:pb-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="flex flex-col items-start text-left z-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-semibold text-brand-blue mb-6 shadow-xs">
+          <span class="bg-blue-600 text-white px-2 py-0.5 rounded-md font-bold text-[10px] uppercase tracking-wide">Gratuit</span>
+          <span>100 % dans le navigateur · Zéro transfert serveur</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-6 tracking-tight">
+          Chiffrer Fichiers et <span class="text-brand-blue">Dossiers</span> par Mot de Passe.
+        </h1>
+
+        <p class="text-lg text-gray-600 leading-relaxed mb-8 max-w-lg">
+          Verrouillez vos PDF, feuilles Excel, documents Word, photos ou dossiers complets directement sur votre appareil grâce à Argon2id et AES-256-GCM, sans compte ni logiciel à installer.
+        </p>
+
+        <div class="flex flex-wrap gap-3">
+          <a href="/fr/lock-file/" class="inline-flex items-center gap-2 bg-brand-blue hover:bg-brand-blue-dark text-white font-bold px-6 py-3.5 rounded-full shadow-lg shadow-blue-500/25 transition-all">
+            Protéger un fichier →
+          </a>
+          <a href="/fr/lock-folder/" class="inline-flex items-center gap-2 bg-gray-50 hover:bg-gray-100 border border-gray-300 text-gray-700 font-bold px-6 py-3.5 rounded-full transition-all">
+            Verrouiller un dossier
+          </a>
+          <a href="/fr/password-protect-pdf/" class="inline-flex items-center gap-2 bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 font-bold px-5 py-3.5 rounded-full transition-all">
+            Mot de passe PDF
+          </a>
+        </div>
+      </div>
+
+      <div class="w-full max-w-xl mx-auto bg-white rounded-[2rem] border border-gray-200 shadow-[0_12px_45px_rgba(0,0,0,0.08)] overflow-hidden">
+        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-4 text-white flex items-center justify-between">
+          <span class="font-bold text-sm">Chiffrement local (AES-256-GCM)</span>
+          <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full font-medium">Zéro-Connaissance</span>
+        </div>
+        <div class="p-6">
+          <ProvisioningApp client:load initialMode="both" hideHeader={true} />
+        </div>
+        <div class="text-center py-3 bg-gray-50 border-t border-gray-100 text-[12px] text-gray-500 font-medium">
+          Traitement local dans la mémoire du navigateur. Rien n'est envoyé en ligne.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="w-full bg-[#f8fafc] py-16 px-6 border-t border-gray-100">
+    <div class="max-w-5xl mx-auto bg-white rounded-2xl border border-gray-200 p-8 shadow-sm space-y-4">
+      <h2 class="text-2xl font-bold text-gray-900">Pourquoi le chiffrement côté client change tout</h2>
+      <p class="text-gray-600 leading-relaxed">
+        Contrairement aux services web classiques qui vous demandent d'importer vos pièces d'identité, fiches de paie ou contrats sur leurs serveurs distants, FileLocker effectue toutes les opérations cryptographiques en local via WebAssembly (Argon2id, 64 Mo) et l'API native Web Crypto. Vous obtenez un conteneur portable <code>.vault</code> chiffré de bout en bout, prêt à être partagé par e-mail, Google Drive ou clé USB.
+      </p>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,59 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProvisioningApp from '../../components/ProvisioningApp';
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "FileLocker en Français — Verrouiller un Dossier",
+  "url": "https://filelocker.online/fr/lock-folder/",
+  "inLanguage": "fr",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Chrome, Edge, Brave, Opera",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Mettre un mot de passe sur un dossier Windows ou Mac directement dans le navigateur avec chiffrement AES-256-GCM, sans logiciel à installer."
+};
+---
+
+<Layout
+  lang="fr"
+  title="Mettre un mot de passe sur un dossier en ligne | FileLocker"
+  description="Verrouillez un dossier complet et ses sous-dossiers par mot de passe directement dans votre navigateur sans 7-Zip ni transfert cloud."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(webAppSchema)} />
+
+  <div class="guide-hero" style="padding-bottom:2rem;">
+    <div class="hero-shape hero-shape-1"></div>
+    <div class="hero-shape hero-shape-2"></div>
+    <div class="hero-inner" style="text-align:center; max-width:42rem;">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-5">
+        Dossiers complets · Sans logiciel · 100 % Local
+      </span>
+      <h1>Verrouiller un Dossier par Mot de Passe</h1>
+      <p class="hero-subtitle" style="margin:0 auto;">
+        Windows ne permet pas de bloquer nativement un dossier standard avec un mot de passe. FileLocker empaquette votre dossier et ses sous-dossiers localement dans un conteneur chiffré <code>.vault</code>.
+      </p>
+    </div>
+  </div>
+
+  <div class="w-full bg-white border-b border-gray-100 py-8 px-4 sm:px-6 flex items-center justify-center">
+    <div class="w-full max-w-2xl mx-auto bg-white rounded-[2rem] border border-gray-100 shadow-[0_8px_40px_rgba(0,0,0,0.07)] overflow-hidden">
+      <ProvisioningApp client:load initialMode="folder" hideHeader={true} />
+      <div class="text-center py-3.5 bg-gray-50 border-t border-gray-100 text-[12px] text-gray-500 font-medium">
+        L'arborescence complète est chiffrée localement sans aucun transfert serveur.
+      </div>
+    </div>
+  </div>
+
+  <section class="w-full bg-[#f8fafc] py-14 px-6">
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl border border-gray-200 p-8 shadow-sm space-y-5">
+      <h2 class="text-2xl font-bold text-gray-900">Comment mettre un mot de passe sur un dossier sans installer 7-Zip ou WinRAR</h2>
+      <p class="text-gray-700 leading-relaxed">
+        En sélectionnant un répertoire ci-dessus, FileLocker lit les fichiers via l'API navigateur, conserve l'arborescence exacte de tous vos sous-dossiers dans un flux TAR et chiffre l'ensemble avec <strong>AES-256-GCM + Argon2id</strong>. Lors du déverrouillage sur <a href="/unlock-file/" class="text-brand-blue font-semibold hover:underline">filelocker.online/unlock-file/</a>, chaque dossier et fichier retrouve sa place d'origine.
+      </p>
+      <p class="text-xs text-gray-500 bg-gray-50 p-4 rounded-xl border border-gray-100">
+        <strong>Précision utile :</strong> FileLocker génère une archive protégée <code>.vault</code> sans supprimer votre dossier source. Supprimez le dossier d'origine après téléchargement si vous souhaitez ne conserver que la copie chiffrée.
+      </p>
+    </div>
+  </section>
+</Layout>

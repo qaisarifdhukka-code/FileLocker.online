@@ -1,0 +1,62 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProvisioningApp from '../../components/ProvisioningApp';
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "FileLocker em Português — Colocar Senha em Pasta",
+  "url": "https://filelocker.online/pt/lock-folder/",
+  "inLanguage": "pt",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Chrome, Edge, Brave, Opera (File System Access API)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Ferramenta gratuita no navegador para colocar senha em pastas do PC e Mac com criptografia AES-256-GCM e Argon2id, sem instalar programas."
+};
+---
+
+<Layout
+  lang="pt"
+  title="Como Colocar Senha em Pasta no PC Online (Grátis) | FileLocker"
+  description="Coloque senha em pastas inteiras do Windows ou Mac direto no navegador, sem baixar programas e sem enviar arquivos para servidores."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(webAppSchema)} />
+
+  <div class="guide-hero" style="padding-bottom:2rem;">
+    <div class="hero-shape hero-shape-1"></div>
+    <div class="hero-shape hero-shape-2"></div>
+    <div class="hero-inner" style="text-align:center; max-width:42rem;">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-5">
+        Pastas inteiras · Sem programas · 100% no seu PC
+      </span>
+      <h1>Colocar Senha em Pasta no PC Online</h1>
+      <p class="hero-subtitle" style="margin:0 auto;">
+        O Windows 10 e 11 não possuem uma opção nativa para trancar uma pasta comum com senha. O FileLocker empacota toda a pasta e suas subpastas localmente em um arquivo criptografado <code>.vault</code>.
+      </p>
+    </div>
+  </div>
+
+  <div class="w-full bg-white border-b border-gray-100 py-8 px-4 sm:px-6 flex items-center justify-center">
+    <div class="w-full max-w-2xl mx-auto bg-white rounded-[2rem] border border-gray-100 shadow-[0_8px_40px_rgba(0,0,0,0.07)] overflow-hidden">
+      <ProvisioningApp client:load initialMode="folder" hideHeader={true} />
+      <div class="text-center py-3.5 bg-gray-50 border-t border-gray-100 text-[12px] text-gray-500 font-medium">
+        A estrutura da pasta é processada no navegador. Nenhum dado é enviado para a nuvem.
+      </div>
+    </div>
+  </div>
+
+  <section class="w-full bg-[#f8fafc] py-14 px-6">
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl border border-gray-200 p-8 shadow-sm space-y-5">
+      <h2 class="text-2xl font-bold text-gray-900">Como funciona a proteção de pastas no navegador</h2>
+      <p class="text-gray-700 leading-relaxed">
+        Em vez de instalar softwares como 7-Zip ou WinRAR, você seleciona qualquer pasta do seu computador acima. O FileLocker lê os diretórios via API do navegador, agrupa tudo mantendo as subpastas intactas e aplica derivação de chave <strong>Argon2id (64 MB RAM)</strong> com criptografia autenticada <strong>AES-256-GCM</strong>.
+      </p>
+      <p class="text-gray-700 leading-relaxed">
+        O resultado é um único arquivo <code>.vault</code> que você pode guardar em um pendrive, Google Drive ou enviar por e-mail. Para restaurar a pasta original depois, basta abrir em <a href="/unlock-file/" class="text-brand-blue font-semibold hover:underline">filelocker.online/unlock-file/</a> com a sua senha.
+      </p>
+      <p class="text-xs text-gray-500 bg-gray-50 p-4 rounded-xl border border-gray-100">
+        <strong>Nota transparente:</strong> O FileLocker cria uma cópia protegida (<code>.vault</code>) sem apagar a pasta original do disco. Após baixar o arquivo criptografado, apague a pasta original se desejar manter apenas a versão protegida.
+      </p>
+    </div>
+  </section>
+</Layout>
